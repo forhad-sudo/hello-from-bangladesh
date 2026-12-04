@@ -3,38 +3,519 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello from Bangladesh</title>
+<title>Shekha: Learn with Claude</title>
+<meta name="description" content="A free guide for students and teachers in Bangladesh on learning and teaching with Claude, the AI assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --green: #006A4E;
+    --green-deep: #004A37;
+    --ink: #10251D;
+    --paper: #F2F6F1;
+    --paper-2: #E4ECE5;
+    --muted: #56695F;
+    --red: #F42A41;
+    --turmeric: #E3A82B;
+    --white: #FFFFFF;
+    --display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+    --body: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #006a4e;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: #fff;
-    text-align: center;
-    padding: 2rem;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
   }
+  a { color: var(--green); text-underline-offset: 3px; }
+  a:hover { color: var(--green-deep); }
+  :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+  .bn { font-family: var(--body); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--white); padding: .5rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(242, 246, 241, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--paper-2);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
+  .brand-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px var(--green); }
+  .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
+  .brand-name span { font-weight: 500; color: var(--muted); font-size: 1rem; margin-left: .35rem; }
+  .nav ul { list-style: none; display: flex; gap: 1.5rem; }
+  .nav ul a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: .98rem; }
+  .nav ul a:hover { color: var(--green); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--body); font-weight: 600; font-size: 1rem;
+    padding: .7rem 1.25rem; border-radius: 999px; text-decoration: none;
+    border: 2px solid var(--green); cursor: pointer; transition: background .15s, color .15s;
+  }
+  .btn-solid { background: var(--green); color: var(--white); }
+  .btn-solid:hover { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
+  .btn-line { background: transparent; color: var(--green); }
+  .btn-line:hover { background: var(--green); color: var(--white); }
+  .nav .btn { padding: .45rem 1rem; font-size: .95rem; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 4.5rem 0 5rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2.6rem, 6.2vw, 4.6rem);
+    line-height: 1.02; letter-spacing: -.025em;
+    max-width: 12ch;
+  }
+  .hero .bn-line { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.7rem); color: var(--green); margin-top: 1rem; }
+  .hero p.lede { margin-top: 1.25rem; font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+  .stage { position: relative; min-height: 440px; display: flex; align-items: center; justify-content: center; }
   .sun {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: #f42a41;
-    margin: 0 auto 2rem;
+    position: absolute; width: min(420px, 88%); aspect-ratio: 1; border-radius: 50%;
+    background: var(--red); top: 50%; left: 50%;
+    transform: translate(-46%, -50%);
+    animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both;
   }
-  h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700; margin-bottom: .75rem; }
-  .bn { font-size: clamp(1.4rem, 4vw, 2.2rem); opacity: .92; margin-bottom: 1.5rem; }
-  p { font-size: 1rem; opacity: .8; }
+  @keyframes rise {
+    from { transform: translate(-46%, -10%); opacity: 0; }
+    to   { transform: translate(-46%, -50%); opacity: 1; }
+  }
+  .chat {
+    position: relative; width: min(390px, 100%);
+    background: var(--white); border-radius: 22px;
+    box-shadow: 0 24px 60px -20px rgba(16, 37, 29, .45);
+    padding: 1.1rem 1.1rem 1.3rem;
+    animation: settle .9s .5s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes settle { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .chat-top { display: flex; justify-content: space-between; align-items: center; padding: 0 .2rem .8rem; border-bottom: 1px solid var(--paper-2); margin-bottom: .9rem; }
+  .chat-top strong { font-family: var(--display); font-size: 1.05rem; }
+  .chat-top small { color: var(--muted); font-size: .85rem; }
+  .bubble { border-radius: 16px; padding: .7rem .95rem; font-size: .98rem; line-height: 1.6; }
+  .bubble + .bubble { margin-top: .7rem; }
+  .from-you { background: var(--green); color: var(--white); margin-left: 2.5rem; border-bottom-right-radius: 4px; }
+  .from-claude { background: var(--paper); border-bottom-left-radius: 4px; margin-right: 1rem; }
+  .from-claude b { color: var(--green); }
+  .chat-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); text-align: center; }
+
+  /* Sections */
+  section.block { padding: 5rem 0; }
+  .head { max-width: 640px; margin-bottom: 2.75rem; }
+  .head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.08; letter-spacing: -.02em; }
+  .head .bn-sub { font-family: var(--display); font-weight: 600; color: var(--green); font-size: 1.2rem; margin-top: .35rem; }
+  .head p { margin-top: .9rem; color: var(--muted); font-size: 1.1rem; }
+
+  /* Steps: a real sequence, so numbered */
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; position: relative; }
+  .steps::before { content: ""; position: absolute; top: 26px; left: 26px; right: 26px; height: 2px; background: var(--paper-2); }
+  .steps li { position: relative; counter-increment: step; }
+  .steps li::before {
+    content: counter(step); display: flex; align-items: center; justify-content: center;
+    width: 54px; height: 54px; border-radius: 50%;
+    background: var(--green); color: var(--white);
+    font-family: var(--display); font-weight: 800; font-size: 1.4rem;
+    position: relative; margin-bottom: 1.1rem; border: 6px solid var(--paper);
+  }
+  .steps h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+  .steps p { color: var(--muted); margin-top: .4rem; font-size: 1rem; }
+
+  /* Prompt comparisons */
+  .band { background: var(--white); }
+  .pairs { display: grid; gap: 1.5rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1.6fr; border-radius: 18px; overflow: hidden; border: 1px solid var(--paper-2); }
+  .pair > div { padding: 1.4rem 1.5rem; }
+  .weak { background: var(--paper); }
+  .strong { background: #EAF3EE; border-left: 4px solid var(--green); }
+  .pair h3 { font-family: var(--body); font-size: .92rem; font-weight: 600; color: var(--muted); margin-bottom: .45rem; }
+  .strong h3 { color: var(--green); }
+  .pair q { quotes: none; font-size: 1.05rem; display: block; }
+  .weak q { color: var(--muted); }
+  .pair .why { margin-top: .7rem; font-size: .93rem; color: var(--muted); }
+
+  .tips { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
+  .tips h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
+  .tips h3::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--turmeric); margin-right: .55rem; vertical-align: .12em; }
+  .tips p { color: var(--muted); margin-top: .3rem; font-size: 1rem; }
+
+  /* Uses: two audiences side by side */
+  .uses { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .use-col h3 { font-family: var(--display); font-weight: 800; font-size: 1.9rem; letter-spacing: -.01em; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+  .use-col h3 span { font-weight: 600; font-size: 1.15rem; color: var(--green); }
+  .use-col ul { list-style: none; margin-top: 1.2rem; }
+  .use-col li { padding: 1rem 0; border-top: 1px solid var(--paper-2); }
+  .use-col li:last-child { border-bottom: 1px solid var(--paper-2); }
+  .use-col li strong { display: block; font-size: 1.08rem; font-weight: 600; }
+  .use-col li span { color: var(--muted); font-size: 1rem; }
+
+  /* Prompt library */
+  .filters { display: flex; gap: .5rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+  .filters button {
+    font: 600 .98rem var(--body); padding: .5rem 1.1rem; border-radius: 999px;
+    border: 2px solid var(--green); background: transparent; color: var(--green); cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--green); color: var(--white); }
+  .library { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .prompt {
+    background: var(--white); border-radius: 16px; padding: 1.25rem 1.35rem;
+    display: flex; flex-direction: column; gap: .75rem; border: 1px solid var(--paper-2);
+  }
+  .prompt[hidden] { display: none; }
+  .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .prompt-head h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+  .tag { font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; background: var(--paper); color: var(--green); white-space: nowrap; }
+  .tag.t { background: #FBF1DA; color: #7A5410; }
+  .prompt p.text { background: var(--paper); border-radius: 10px; padding: .85rem 1rem; font-size: .98rem; flex: 1; }
+  .copy {
+    align-self: flex-start; font: 600 .92rem var(--body); padding: .4rem .95rem; border-radius: 999px;
+    border: 2px solid var(--green); background: var(--white); color: var(--green); cursor: pointer; transition: background .15s, color .15s;
+  }
+  .copy:hover { background: var(--green); color: var(--white); }
+  .copy.done { background: var(--green); color: var(--white); }
+  .lib-note { margin-top: 1.25rem; color: var(--muted); font-size: .95rem; }
+
+  /* Responsible use */
+  .responsible { background: var(--green); color: var(--white); }
+  .responsible .head h2 { color: var(--white); }
+  .responsible .head .bn-sub { color: #CDE5DA; }
+  .responsible .head p { color: #D7E9E0; }
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; }
+  .rules h3 { font-family: var(--display); font-size: 1.35rem; font-weight: 700; }
+  .rules p { color: #D7E9E0; margin-top: .35rem; }
+
+  /* Closing */
+  .closing { text-align: left; }
+  .closing-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+  .closing h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.05; letter-spacing: -.02em; }
+  .closing p { color: var(--muted); margin-top: .8rem; font-size: 1.1rem; max-width: 46ch; }
+  .closing .actions { display: flex; flex-direction: column; gap: .75rem; align-items: flex-start; }
+
+  footer { border-top: 1px solid var(--paper-2); padding: 2.25rem 0 3rem; color: var(--muted); font-size: .93rem; }
+  .foot { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .foot p { max-width: 60ch; }
+  .foot ul { list-style: none; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .uses, .closing-inner { grid-template-columns: 1fr; }
+    .stage { min-height: 400px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .tips { grid-template-columns: 1fr 1fr; }
+    .library { grid-template-columns: 1fr; }
+    .nav ul { display: none; }
+  }
+  @media (max-width: 620px) {
+    .hero { padding: 3rem 0 3.5rem; }
+    section.block { padding: 3.75rem 0; }
+    .steps, .tips, .rules { grid-template-columns: 1fr; }
+    .pair { grid-template-columns: 1fr; }
+    .strong { border-left: 0; border-top: 4px solid var(--green); }
+    .brand-name span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
-  <main>
-    <div class="sun" aria-hidden="true"></div>
-    <h1>Hello from Bangladesh!</h1>
-    <div class="bn" lang="bn">বাংলাদেশ থেকে শুভেচ্ছা</div>
-    <p>Greetings from the land of rivers.</p>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Shekha home">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">শেখা <span>Shekha</span></span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#start">Get started</a></li>
+        <li><a href="#prompts">Better prompts</a></li>
+        <li><a href="#uses">Students &amp; teachers</a></li>
+        <li><a href="#library">Prompt library</a></li>
+        <li><a href="#responsible">Use it well</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-solid" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Learn anything, in your own language.</h1>
+        <p class="bn-line" lang="bn">যেকোনো কিছু শিখুন, নিজের ভাষায়।</p>
+        <p class="lede">A free guide for students and teachers in Bangladesh on learning with Claude, an AI assistant that can explain, quiz and give feedback in Bangla or English.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#start">Start learning</a>
+          <a class="btn btn-line" href="#library">Browse ready-made prompts</a>
+        </div>
+      </div>
+      <div class="stage" aria-label="Example conversation with Claude">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="chat">
+          <div class="chat-top"><strong>Claude</strong><small>Example conversation</small></div>
+          <p class="bubble from-you" lang="bn">সালোকসংশ্লেষণ সহজ করে বুঝিয়ে দাও। আমি অষ্টম শ্রেণিতে পড়ি।</p>
+          <p class="bubble from-claude" lang="bn">অবশ্যই! গাছ <b>সূর্যের আলো</b>, <b>পানি</b> আর বাতাসের <b>কার্বন ডাই-অক্সাইড</b> দিয়ে নিজের খাবার তৈরি করে, আর অক্সিজেন ছেড়ে দেয়। ধানক্ষেতের প্রতিটি সবুজ পাতা যেন একটি ছোট রান্নাঘর। এবার তোমাকে একটা প্রশ্ন করি?</p>
+          <p class="chat-note">Ask in Bangla or English. Claude answers in the language you use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="start">
+    <div class="wrap">
+      <div class="head">
+        <h2>Get started in four steps</h2>
+        <p class="bn-sub" lang="bn">শুরু করুন</p>
+        <p>You only need a phone or computer and an internet connection.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Open Claude</h3>
+          <p>Go to <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> in your browser, or install the Claude app on your phone or computer.</p>
+        </li>
+        <li>
+          <h3>Create an account</h3>
+          <p>Sign up with your email or Google account. A free plan lets you begin; check claude.ai for current plans.</p>
+        </li>
+        <li>
+          <h3>Ask your first question</h3>
+          <p>Type in Bangla or English. You can also attach a photo of your notes or a PDF of a chapter.</p>
+        </li>
+        <li>
+          <h3>Keep the conversation going</h3>
+          <p>Follow up with “make it simpler”, “give me an example” or “quiz me”. Learning happens in the back-and-forth.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block band" id="prompts">
+    <div class="wrap">
+      <div class="head">
+        <h2>Ask better, learn more</h2>
+        <p class="bn-sub" lang="bn">ভালো প্রশ্ন লিখুন</p>
+        <p>The more Claude knows about you and what you need, the more useful its answer. Compare these.</p>
+      </div>
+      <div class="pairs">
+        <div class="pair">
+          <div class="weak"><h3>Vague</h3><q>Explain photosynthesis.</q></div>
+          <div class="strong">
+            <h3>Clear</h3>
+            <q>I’m a Class 8 student in Bangladesh. Explain photosynthesis in simple Bangla, use an example from a rice field, then ask me three questions to check I understood.</q>
+            <p class="why">Says who you are, which language and level, gives a local example, and asks to be tested.</p>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="weak"><h3>Vague</h3><q>Fix my essay.</q></div>
+          <div class="strong">
+            <h3>Clear</h3>
+            <q>Here is my HSC English essay on climate change. Don’t rewrite it. Point out the three biggest grammar problems and explain how I can fix each one myself.</q>
+            <p class="why">Keeps the work yours: you get feedback to learn from, not a replacement essay.</p>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="weak"><h3>Vague</h3><q>Make a lesson plan.</q></div>
+          <div class="strong">
+            <h3>Clear</h3>
+            <q>Create a 40-minute lesson plan on fractions for Class 5 with 45 students and no projector. Include a group activity and a five-question exit quiz with answers.</q>
+            <p class="why">Gives the real classroom: time, class size and resources, so the plan actually works.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips">
+        <div><h3>Say who you are</h3><p>Your class, subject and level help Claude pitch the answer right.</p></div>
+        <div><h3>Say what you want back</h3><p>A summary, a table, ten practice questions, or a step-by-step solution.</p></div>
+        <div><h3>Ask it to teach</h3><p>“Guide me with hints, don’t give me the answer” turns Claude into a tutor.</p></div>
+        <div><h3>Share your material</h3><p>Upload your textbook page or notes so answers follow your syllabus.</p></div>
+        <div><h3>Iterate</h3><p>If an answer misses, say what to change. You don’t need to start over.</p></div>
+        <div><h3>Check what matters</h3><p>Confirm key facts, dates and formulas against your textbook.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="uses">
+    <div class="wrap">
+      <div class="head">
+        <h2>What you can do with it</h2>
+        <p class="bn-sub" lang="bn">শিক্ষার্থী ও শিক্ষকদের জন্য</p>
+      </div>
+      <div class="uses">
+        <div class="use-col">
+          <h3>Students <span lang="bn">শিক্ষার্থী</span></h3>
+          <ul>
+            <li><strong>Understand a hard topic</strong><span>Get the same idea explained three different ways until it clicks.</span></li>
+            <li><strong>Practise before exams</strong><span>Ask for SSC or HSC-style questions, then get feedback on your answers.</span></li>
+            <li><strong>Improve your writing</strong><span>Get comments on grammar, structure and argument, without having it written for you.</span></li>
+            <li><strong>Practise English</strong><span>Have a conversation, then ask Claude to point out your mistakes gently.</span></li>
+            <li><strong>Plan your study time</strong><span>Turn your exam routine into a realistic weekly plan.</span></li>
+          </ul>
+        </div>
+        <div class="use-col">
+          <h3>Teachers <span lang="bn">শিক্ষক</span></h3>
+          <ul>
+            <li><strong>Plan lessons</strong><span>Draft lesson plans that fit your class size, time and resources.</span></li>
+            <li><strong>Build question banks</strong><span>Create MCQs, short questions and creative questions with answer keys.</span></li>
+            <li><strong>Adapt for every learner</strong><span>Rewrite one reading at three difficulty levels for a mixed class.</span></li>
+            <li><strong>Write rubrics and feedback</strong><span>Create clear marking criteria and constructive comments faster.</span></li>
+            <li><strong>Work across Bangla and English</strong><span>Translate and explain materials for bilingual classrooms.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="library">
+    <div class="wrap">
+      <div class="head">
+        <h2>Prompt library</h2>
+        <p class="bn-sub" lang="bn">প্রম্পট সংগ্রহ</p>
+        <p>Copy a prompt, paste it into Claude, and replace the parts in square brackets.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter prompts">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="student" aria-pressed="false">For students</button>
+        <button type="button" data-filter="teacher" aria-pressed="false">For teachers</button>
+      </div>
+      <div class="library" id="library-list">
+        <article class="prompt" data-for="student">
+          <div class="prompt-head"><h3>Explain like a tutor</h3><span class="tag">Student</span></div>
+          <p class="text">I’m in [class] studying [subject]. Explain [topic] simply in [Bangla/English] with one everyday example from Bangladesh. Then ask me two questions to check my understanding.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+        <article class="prompt" data-for="student">
+          <div class="prompt-head"><h3>Exam practice</h3><span class="tag">Student</span></div>
+          <p class="text">Give me five [SSC/HSC]-style questions on [chapter]. Ask them one at a time, wait for my answer, then tell me what I got right and what to improve.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+        <article class="prompt" data-for="student">
+          <div class="prompt-head"><h3>Hints, not answers</h3><span class="tag">Student</span></div>
+          <p class="text">I’m stuck on this problem: [paste problem]. Don’t solve it for me. Give me one hint at a time and let me try after each one.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+        <article class="prompt" data-for="student">
+          <div class="prompt-head"><h3>Writing feedback</h3><span class="tag">Student</span></div>
+          <p class="text">Here is my [essay/paragraph/application]: [paste text]. Don’t rewrite it. List the three most important improvements and explain why each matters.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+        <article class="prompt" data-for="teacher">
+          <div class="prompt-head"><h3>Lesson plan</h3><span class="tag t">Teacher</span></div>
+          <p class="text">Create a [40]-minute lesson plan on [topic] for [class] with [number] students and [resources available]. Include learning outcomes, a group activity and a short exit quiz with answers.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+        <article class="prompt" data-for="teacher">
+          <div class="prompt-head"><h3>Question bank</h3><span class="tag t">Teacher</span></div>
+          <p class="text">Write [10] multiple-choice and [5] short-answer questions on [chapter] for [class], with an answer key. Mix easy, medium and hard questions and label each.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+        <article class="prompt" data-for="teacher">
+          <div class="prompt-head"><h3>Three reading levels</h3><span class="tag t">Teacher</span></div>
+          <p class="text">Rewrite this passage at three levels (beginner, intermediate and advanced) for [class], keeping the key facts the same: [paste passage].</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+        <article class="prompt" data-for="teacher">
+          <div class="prompt-head"><h3>Marking rubric</h3><span class="tag t">Teacher</span></div>
+          <p class="text">Create a simple 4-level marking rubric for a [assignment type] on [topic] for [class]. Use clear, student-friendly language for each level.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </article>
+      </div>
+      <p class="lib-note" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block responsible" id="responsible">
+    <div class="wrap">
+      <div class="head">
+        <h2>Use it well</h2>
+        <p class="bn-sub" lang="bn">দায়িত্বশীল ব্যবহার</p>
+        <p>AI is a powerful study partner. These habits keep your learning honest and safe.</p>
+      </div>
+      <div class="rules">
+        <div><h3>Do your own work</h3><p>Use Claude to understand and practise, not to submit work that isn’t yours. Follow your school’s or university’s rules on AI.</p></div>
+        <div><h3>Check the facts</h3><p>Claude can make mistakes. Confirm important facts, figures and formulas with your textbook or teacher.</p></div>
+        <div><h3>Protect privacy</h3><p>Don’t share phone numbers, passwords, ID numbers or students’ personal records in a chat.</p></div>
+        <div><h3>Keep thinking</h3><p>Try first, then ask. The goal is a stronger mind, not a shortcut around it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block closing">
+    <div class="wrap closing-inner">
+      <div>
+        <h2>Your first question is the hardest one.</h2>
+        <p>Open Claude, pick a topic from today’s class, and ask it to explain it to you in your own words.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+        <a class="btn btn-line" href="https://support.claude.com" target="_blank" rel="noopener">Read the official help centre</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Shekha is an independent, non-commercial learning guide made in Bangladesh. It is not affiliated with or endorsed by Anthropic. Claude is a product of Anthropic.</p>
+    <ul>
+      <li><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></li>
+      <li><a href="https://support.claude.com" target="_blank" rel="noopener">Help centre</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Prompt filters
+  const filterButtons = document.querySelectorAll('.filters button');
+  const prompts = document.querySelectorAll('.prompt');
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      prompts.forEach(p => { p.hidden = !(f === 'all' || p.dataset.for === f); });
+    });
+  });
+
+  // Copy buttons
+  const status = document.getElementById('copy-status');
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.parentElement.querySelector('.text').textContent.trim();
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = fallbackCopy(text); }
+      if (ok) {
+        btn.textContent = 'Copied'; btn.classList.add('done');
+        status.textContent = 'Prompt copied. Paste it into Claude and fill in the brackets.';
+        setTimeout(() => { btn.textContent = 'Copy prompt'; btn.classList.remove('done'); }, 2000);
+      } else {
+        status.textContent = 'Copying is blocked in this browser. Select the prompt text and copy it manually.';
+      }
+    });
+  });
+</script>
 </body>
 </html>
