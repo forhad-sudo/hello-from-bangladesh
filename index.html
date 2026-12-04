@@ -197,6 +197,60 @@
   .meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; min-width: 90px; }
   .meter i { display: block; height: 100%; background: var(--green); }
 
+  .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; }
+  .res-group h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; padding-bottom: .5rem; border-bottom: 2px solid var(--green); }
+  .res-group ul { list-style: none; }
+  .res-group li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .res-group li a { font-weight: 600; font-size: 1.05rem; text-decoration-thickness: 1.5px; }
+  .res-group li span { display: block; color: var(--muted); font-size: .96rem; margin-top: .15rem; }
+  @media (max-width: 1140px) { .nav ul { gap: .9rem; } .nav ul a { font-size: .9rem; } }
+  @media (max-width: 1040px) { .nav ul { display: none; } }
+  @media (max-width: 980px) { .res-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .res-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Motion and graphics ---------- */
+  .hero { position: relative; overflow: hidden; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+  .squiggle { display: block; width: min(420px, 80%); height: 22px; margin-top: .4rem; }
+  .squiggle path { fill: none; stroke: var(--turmeric); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.6s .4s cubic-bezier(.6,.1,.2,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 1.6rem; flex-wrap: wrap; }
+  .hero-stats b { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1; display: block; color: var(--green); }
+  .hero-stats span { color: var(--muted); font-size: .95rem; }
+  .wave-wrap { margin: 0; }
+  #wave { background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 30px 60px -35px rgba(16,37,29,.45); }
+  .wave-wrap figcaption { font-size: .93rem; color: var(--muted); margin-top: .6rem; text-align: center; }
+  .wave-wrap figcaption b { color: var(--red); }
+  .floaters { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .floaters span { position: absolute; font-family: var(--display); font-weight: 700; color: var(--green); opacity: .09; animation: drift var(--d, 9s) ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-34px) rotate(14deg); } }
+  .class-btn { animation: pop .6s cubic-bezier(.2,.8,.2,1.2) both; animation-delay: calc(var(--i, 0) * 90ms + .5s); }
+  @keyframes pop { from { opacity: 0; transform: translateY(22px) scale(.94); } to { opacity: 1; transform: none; } }
+
+  .ticker { background: var(--green); color: var(--white); overflow: hidden; padding: .85rem 0; border-top: 4px solid var(--red); }
+  .ticker-track { display: flex; gap: 3rem; width: max-content; animation: scroll-x 45s linear infinite; font-family: var(--display); font-weight: 600; font-size: 1.15rem; white-space: nowrap; }
+  .ticker-track span::after { content: "•"; margin-left: 3rem; color: var(--turmeric); }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes scroll-x { to { transform: translateX(-50%); } }
+
+  .rise { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity: 1; transform: none; }
+  .meter i { transition: width 1s cubic-bezier(.2,.7,.2,1); }
+  #answer.shake { animation: shake .45s; border-color: var(--red); }
+  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  .streak.bump { animation: bump .5s; color: var(--green); }
+  @keyframes bump { 40% { transform: scale(1.35); } }
+  .feedback.show { animation: slide-in .35s ease; }
+  @keyframes slide-in { from { opacity: 0; transform: translateY(-6px); } }
+  .question.swap { animation: q-in .45s ease; }
+  @keyframes q-in { from { opacity: 0; transform: translateX(14px); } }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; width: 100%; height: 100%; background: transparent; border: 0; border-radius: 0; }
+  .head h2 { position: relative; }
+  .head h2::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: var(--red); margin-top: .6rem; transform-origin: left; transform: scaleX(0); transition: transform .8s .2s cubic-bezier(.2,.7,.2,1); }
+  .in .head h2::after, .head.in h2::after { transform: scaleX(1); }
+  @media (max-width: 900px) { .hero-top { grid-template-columns: 1fr; } }
+
   footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: .93rem; border-top: 1px solid var(--line); }
   .foot { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
   .foot p { max-width: 62ch; }
@@ -217,7 +271,13 @@
     section.block { padding: 3.25rem 0; }
     .brand-name span { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+    .rise { opacity: 1; transform: none; }
+    .squiggle path { stroke-dashoffset: 0; }
+    .head h2::after { transform: scaleX(1); }
+  }
 
   @media print {
     body.print-ws > *:not(main), body.print-ws main > *:not(#worksheets) { display: none !important; }
@@ -231,6 +291,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <header class="site">
   <div class="wrap nav">
@@ -245,6 +306,7 @@
         <li><a href="#formulas">Formulas</a></li>
         <li><a href="#worksheets">Worksheets</a></li>
         <li><a href="#claude">Learn with Claude</a></li>
+        <li><a href="#resources">Learn more</a></li>
         <li><a href="#progress">My progress</a></li>
       </ul>
     </nav>
@@ -254,10 +316,25 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="floaters" id="floaters" aria-hidden="true"></div>
     <div class="wrap">
-      <h1>Maths for Classes 6 to 10, one problem at a time.</h1>
-      <p class="bn-line" lang="bn">ষষ্ঠ থেকে দশম শ্রেণির গণিত, ধাপে ধাপে।</p>
-      <p class="lede">Endless practice problems with hints and worked solutions, visual tools, formula sheets and printable worksheets. Made for students in Bangladesh, free and without an account.</p>
+      <div class="hero-top">
+        <div>
+          <h1>Maths for Classes 6 to 10, one problem at a time.</h1>
+          <svg class="squiggle" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 37 -6, 72 30, 107 12 S 177 -6, 212 12 S 282 30, 317 12 S 387 -6, 418 12"/></svg>
+          <p class="bn-line" lang="bn">ষষ্ঠ থেকে দশম শ্রেণির গণিত, ধাপে ধাপে।</p>
+          <p class="lede">Endless practice problems with hints and worked solutions, visual tools, formula sheets and printable worksheets. Made for students in Bangladesh, free and without an account.</p>
+          <div class="hero-stats">
+            <div><b data-count="30">30</b><span>topics</span></div>
+            <div><b>∞</b><span>new problems</span></div>
+            <div><b data-count="40">40</b><span>key formulas</span></div>
+          </div>
+        </div>
+        <figure class="wave-wrap">
+          <canvas id="wave" width="520" height="340" role="img" aria-label="Animation: a point turning around a circle draws a sine wave"></canvas>
+          <figcaption>As the point turns around the circle, its height draws <b>sin θ</b>.</figcaption>
+        </figure>
+      </div>
       <p class="picker-label" id="picker-label">Which class are you in?</p>
       <div class="classes" role="group" aria-labelledby="picker-label">
         <button class="class-btn" type="button" data-class="6"><span class="num">6</span><span class="bn" lang="bn">ষষ্ঠ শ্রেণি</span><span class="sub">Fractions, LCM, percentages</span></button>
@@ -268,6 +345,8 @@
       </div>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
   <section class="block" id="practice">
     <div class="wrap">
@@ -433,7 +512,62 @@
     </div>
   </section>
 
-  <section class="block alt" id="progress">
+  <section class="block alt" id="resources">
+    <div class="wrap">
+      <div class="head">
+        <h2>Learn more</h2>
+        <p class="bn-sub" lang="bn">আরও শিখুন</p>
+        <p>Trusted places to go deeper. All links open other websites, which are run by their own organisations.</p>
+      </div>
+      <div class="res-grid">
+        <div class="res-group">
+          <h3>Your textbooks</h3>
+          <ul>
+            <li><a href="https://nctb.gov.bd" target="_blank" rel="noopener">NCTB (National Curriculum and Textbook Board)</a><span>Official free PDF textbooks for every class, in Bangla and English versions.</span></li>
+          </ul>
+        </div>
+        <div class="res-group">
+          <h3>Video lessons and practice</h3>
+          <ul>
+            <li><a href="https://www.khanacademy.org/math/grade-7-bangla" target="_blank" rel="noopener">Khan Academy in Bangla</a><span>Free videos and exercises in Bangla, mapped to the NCTB curriculum.</span></li>
+            <li><a href="https://www.khanacademy.org/math" target="_blank" rel="noopener">Khan Academy Maths</a><span>Free English lessons from basic arithmetic to algebra, geometry and statistics.</span></li>
+            <li><a href="https://10minuteschool.com" target="_blank" rel="noopener">10 Minute School</a><span>Bangladeshi lessons for Classes 5 to 10 and SSC. Some content is free, some courses are paid.</span></li>
+          </ul>
+        </div>
+        <div class="res-group">
+          <h3>Explore with interactive tools</h3>
+          <ul>
+            <li><a href="https://www.geogebra.org" target="_blank" rel="noopener">GeoGebra</a><span>Free graphing, geometry and 3D tools for building and testing your own constructions.</span></li>
+            <li><a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Desmos graphing calculator</a><span>Plot any equation instantly and explore how changing numbers changes the graph.</span></li>
+          </ul>
+        </div>
+        <div class="res-group">
+          <h3>For a challenge</h3>
+          <ul>
+            <li><a href="https://matholympiad.org.bd" target="_blank" rel="noopener">Bangladesh Mathematical Olympiad</a><span>Regional and national olympiads, past questions and book lists for problem solvers.</span></li>
+          </ul>
+        </div>
+        <div class="res-group">
+          <h3>For teachers</h3>
+          <ul>
+            <li><a href="https://www.teachers.gov.bd" target="_blank" rel="noopener">Shikkhok Batayon (Teachers’ Portal)</a><span>Bangladesh’s national platform for teaching content and professional development.</span></li>
+            <li><a href="https://muktopaath.gov.bd" target="_blank" rel="noopener">Muktopaath</a><span>Free Bangla online courses, including training for teachers.</span></li>
+          </ul>
+        </div>
+        <div class="res-group">
+          <h3>Learning with AI</h3>
+          <ul>
+            <li><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" target="_blank" rel="noopener">AI Fluency: Framework and Foundations</a><span>Anthropic’s free course on using AI effectively, ethically and safely.</span></li>
+            <li><a href="https://www.coursera.org/learn/ai-fluency-for-students" target="_blank" rel="noopener">AI Fluency for Students</a><span>Free course on using AI for learning while building your own critical thinking.</span></li>
+            <li><a href="https://www.coursera.org/learn/ai-fluency-for-educators" target="_blank" rel="noopener">AI Fluency for Educators</a><span>Free course for teachers on designing materials and assessments with AI.</span></li>
+            <li><a href="https://support.claude.com" target="_blank" rel="noopener">Claude Help Centre</a><span>Official answers on accounts, plans and features.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="progress">
     <div class="wrap">
       <div class="head">
         <h2>My progress</h2>
@@ -704,7 +838,8 @@
     attempted = false; conf = null;
     document.querySelectorAll('#conf button').forEach(b => b.setAttribute('aria-pressed', 'false'));
     $('crumb').innerHTML = `Class ${mem.cls} · <strong>${t.name}</strong>${mixed ? ' (mixed)' : ''}`;
-    $('question').innerHTML = current.q;
+    const qEl = $('question'); qEl.innerHTML = current.q; qEl.classList.remove('swap'); void qEl.offsetWidth; qEl.classList.add('swap');
+    $('answer').classList.remove('shake');
     $('q-note').textContent = current.note || '';
     $('answer').value = '';
     $('feedback').className = 'feedback'; $('feedback').textContent = '';
@@ -745,9 +880,12 @@
       $('streak').textContent = 'Streak: ' + mem.streak;
     }
     if (ok) {
+      const r = $('check-btn').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+      const st = $('streak'); st.classList.remove('bump'); void st.offsetWidth; st.classList.add('bump');
       fb.className = 'feedback show good';
       fb.textContent = conf === 'guess' ? 'Correct! You said you were guessing; read the solution to make sure you know why.' : 'Correct! Well done.';
     } else {
+      const an = $('answer'); an.classList.remove('shake'); void an.offsetWidth; an.classList.add('shake');
       fb.className = 'feedback show bad';
       fb.textContent = conf === 'sure' ? 'Not quite, even though you felt certain. Those are the most useful mistakes to learn from. Try the hint or read the solution.' : 'Not quite. Try again, or open the hint.';
     }
@@ -778,9 +916,23 @@
 
   // ---------- graph plotter ----------
   const cv = $('graph'), ctx = cv.getContext('2d');
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gCur = { a: 1, b: 0, c: -4 }; let gAnim = null;
   function drawGraph() {
-    const a = +$('ga').value, b = +$('gb').value, c = +$('gc').value;
-    $('ga-v').textContent = a; $('gb-v').textContent = b; $('gc-v').textContent = c;
+    const t = { a: +$('ga').value, b: +$('gb').value, c: +$('gc').value };
+    $('ga-v').textContent = t.a; $('gb-v').textContent = t.b; $('gc-v').textContent = t.c;
+    if (RM) { Object.assign(gCur, t); renderGraph(t.a, t.b, t.c, 1); return; }
+    const from = { ...gCur }, start = performance.now(), dur = 320;
+    cancelAnimationFrame(gAnim);
+    const step = now => {
+      const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+      gCur.a = from.a + (t.a - from.a) * e; gCur.b = from.b + (t.b - from.b) * e; gCur.c = from.c + (t.c - from.c) * e;
+      renderGraph(gCur.a, gCur.b, gCur.c, 1, k < 1);
+      if (k < 1) gAnim = requestAnimationFrame(step);
+    };
+    gAnim = requestAnimationFrame(step);
+  }
+  function renderGraph(a, b, c, prog, moving) {
     const W = cv.width, H = cv.height, xmin = -10, xmax = 10, ymin = -10, ymax = 10;
     const X = x => (x - xmin) / (xmax - xmin) * W, Y = y => H - (y - ymin) / (ymax - ymin) * H;
     ctx.clearRect(0, 0, W, H);
@@ -793,12 +945,13 @@
     for (let i = -8; i <= 8; i += 2) if (i) { ctx.fillText(i, X(i) - 4, Y(0) + 14); ctx.fillText(i, X(0) + 5, Y(i) + 4); }
     ctx.strokeStyle = '#006A4E'; ctx.lineWidth = 3; ctx.beginPath();
     let started = false;
-    for (let px = 0; px <= W; px++) {
+    for (let px = 0; px <= W * prog; px++) {
       const x = xmin + px / W * (xmax - xmin), y = a * x * x + b * x + c;
       if (y < ymin - 5 || y > ymax + 5) { started = false; continue; }
       if (!started) { ctx.moveTo(px, Y(y)); started = true; } else ctx.lineTo(px, Y(y));
     }
     ctx.stroke();
+    if (moving || prog < 1) return;
     const facts = [];
     const roots = [];
     if (a === 0) {
@@ -831,9 +984,9 @@
     bar($('bar-a'), a1, ad, 'on-a'); bar($('bar-b'), b1, bd, 'on-b');
     $('bar-a-label').innerHTML = `${an}/${ad} = ${fmtNum(an / ad)}${an > ad ? ' (more than one whole; bar shows the first whole)' : ''}`;
     $('bar-b-label').innerHTML = `${bn}/${bd} = ${fmtNum(bn / bd)}${bn > bd ? ' (more than one whole; bar shows the first whole)' : ''}`;
-    const cmp = an * bd === bn * ad ? 'are equal' : an * bd > bn * ad ? `: ${an}/${ad} is bigger` : `: ${bn}/${bd} is bigger`;
+    const cmp = an * bd === bn * ad ? 'The two fractions are equal.' : an * bd > bn * ad ? `${an}/${ad} is the bigger fraction.` : `${bn}/${bd} is the bigger fraction.`;
     const L = lcm(ad, bd), sumN = an * L / ad + bn * L / bd;
-    $('frac-result').innerHTML = `The fractions ${cmp}.<br>Sum: ${an}/${ad} + ${bn}/${bd} = ${an * L / ad}/${L} + ${bn * L / bd}/${L} = ${F(sumN, L)}`;
+    $('frac-result').innerHTML = `${cmp}<br>Sum: ${an}/${ad} + ${bn}/${bd} = ${an * L / ad}/${L} + ${bn * L / bd}/${L} = ${F(sumN, L)}`;
   }
   ['fa-n', 'fa-d', 'fb-n', 'fb-d'].forEach(id => $(id).addEventListener('input', drawFrac));
 
@@ -922,6 +1075,117 @@
     save(); renderProgress(); renderTopics(); markTopic(); $('streak').textContent = 'Streak: 0';
     $('reset-status').textContent = 'Progress reset.';
   });
+
+  // ---------- motion and graphics ----------
+  // Confetti in flag colours
+  const cf = $('confetti'), cctx = cf.getContext('2d'); let parts = [], cfRun = false;
+  function sizeCf() { cf.width = innerWidth * devicePixelRatio; cf.height = innerHeight * devicePixelRatio; }
+  sizeCf(); addEventListener('resize', sizeCf);
+  function burst(x, y) {
+    if (RM) return;
+    const cols = ['#006A4E', '#F42A41', '#E3A82B', '#1F8A68'];
+    for (let i = 0; i < 70; i++) {
+      const ang = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 7;
+      parts.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 4, s: 4 + Math.random() * 6, c: pick(cols), r: Math.random() * 6, vr: (Math.random() - .5) * .4, life: 70 + Math.random() * 30, circ: Math.random() < .35 });
+    }
+    if (!cfRun) { cfRun = true; requestAnimationFrame(tickCf); }
+  }
+  function tickCf() {
+    const d = devicePixelRatio; cctx.clearRect(0, 0, cf.width, cf.height);
+    parts = parts.filter(p => p.life > 0);
+    parts.forEach(p => {
+      p.vy += .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--;
+      cctx.save(); cctx.globalAlpha = Math.min(1, p.life / 25); cctx.translate(p.x * d, p.y * d); cctx.rotate(p.r); cctx.fillStyle = p.c;
+      if (p.circ) { cctx.beginPath(); cctx.arc(0, 0, p.s * d / 2, 0, 7); cctx.fill(); } else cctx.fillRect(-p.s * d / 2, -p.s * d / 4, p.s * d, p.s * d / 2);
+      cctx.restore();
+    });
+    if (parts.length) requestAnimationFrame(tickCf); else { cfRun = false; cctx.clearRect(0, 0, cf.width, cf.height); }
+  }
+
+  // Unit circle drawing a sine wave
+  const wv = $('wave'), wctx = wv.getContext('2d');
+  (function setupWave() {
+    const W = 520, H = 340, d = devicePixelRatio || 1; wv.width = W * d; wv.height = H * d; wctx.scale(d, d);
+    const cx = 120, cy = 170, R = 86, x0 = 250, x1 = 500, spd = 0.022;
+    let th = 0.6;
+    function frame() {
+      wctx.clearRect(0, 0, W, H);
+      // axes
+      wctx.strokeStyle = '#DCE6DE'; wctx.lineWidth = 1;
+      wctx.beginPath(); wctx.moveTo(20, cy); wctx.lineTo(W - 10, cy); wctx.moveTo(cx, cy - R - 30); wctx.lineTo(cx, cy + R + 30); wctx.stroke();
+      [-1, 1].forEach(s => { wctx.setLineDash([4, 5]); wctx.beginPath(); wctx.moveTo(x0, cy - s * R); wctx.lineTo(x1, cy - s * R); wctx.stroke(); wctx.setLineDash([]); });
+      // circle
+      wctx.strokeStyle = '#006A4E'; wctx.lineWidth = 3; wctx.beginPath(); wctx.arc(cx, cy, R, 0, 7); wctx.stroke();
+      const px = cx + R * Math.cos(th), py = cy - R * Math.sin(th);
+      // angle arc
+      wctx.strokeStyle = '#E3A82B'; wctx.lineWidth = 3; wctx.beginPath(); wctx.arc(cx, cy, 26, 0, -(th % (Math.PI * 2)), true); wctx.stroke();
+      wctx.fillStyle = '#7A5410'; wctx.font = '600 15px "Anek Bangla", sans-serif'; wctx.fillText('θ', cx + 30 * Math.cos(-(th % (Math.PI * 2)) / 2) + 2, cy + 30 * Math.sin(-(th % (Math.PI * 2)) / 2) + 5);
+      // radius and height
+      wctx.strokeStyle = '#10251D'; wctx.lineWidth = 2; wctx.beginPath(); wctx.moveTo(cx, cy); wctx.lineTo(px, py); wctx.stroke();
+      wctx.strokeStyle = '#F42A41'; wctx.lineWidth = 3; wctx.beginPath(); wctx.moveTo(px, cy); wctx.lineTo(px, py); wctx.stroke();
+      // connector
+      wctx.strokeStyle = 'rgba(16,37,29,.35)'; wctx.setLineDash([3, 4]); wctx.lineWidth = 1.5; wctx.beginPath(); wctx.moveTo(px, py); wctx.lineTo(x0, py); wctx.stroke(); wctx.setLineDash([]);
+      // wave: newest value at x0, older values to the right
+      wctx.strokeStyle = '#006A4E'; wctx.lineWidth = 3; wctx.beginPath();
+      for (let x = x0; x <= x1; x++) { const a = th - (x - x0) * 0.035, y = cy - R * Math.sin(a); x === x0 ? wctx.moveTo(x, y) : wctx.lineTo(x, y); }
+      wctx.stroke();
+      // points
+      wctx.fillStyle = '#F42A41'; wctx.beginPath(); wctx.arc(px, py, 7, 0, 7); wctx.fill(); wctx.beginPath(); wctx.arc(x0, py, 6, 0, 7); wctx.fill();
+      // labels
+      wctx.fillStyle = '#56695F'; wctx.font = '500 13px "Hind Siliguri", sans-serif';
+      wctx.fillText('1', x1 - 4, cy - R - 6); wctx.fillText('−1', x1 - 10, cy + R + 16);
+      const deg = Math.round(((th % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) * 180 / Math.PI);
+      wctx.fillStyle = '#10251D'; wctx.font = '700 16px "Anek Bangla", sans-serif';
+      wctx.fillText(`θ = ${deg}°   sin θ = ${Math.sin(th).toFixed(2)}`, 24, 30);
+      if (!RM) { th += spd; requestAnimationFrame(frame); }
+    }
+    frame();
+  })();
+
+  // Floating maths symbols in the hero
+  (function floaters() {
+    const host = $('floaters'), sy = ['π', '√', 'Σ', 'θ', '÷', '×', '∞', '%', 'x²', '∠', '≈', 'Δ', '½', 'y'];
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('span'); s.textContent = sy[i % sy.length];
+      s.style.left = (Math.random() * 96) + '%'; s.style.top = (Math.random() * 92) + '%';
+      s.style.fontSize = (1.4 + Math.random() * 3.2) + 'rem'; s.style.setProperty('--d', (6 + Math.random() * 8) + 's');
+      s.style.animationDelay = (-Math.random() * 8) + 's'; host.appendChild(s);
+    }
+  })();
+
+  // Formula ticker (content duplicated for a seamless loop)
+  (function ticker() {
+    const items = ['a² + b² = c²', 'A = πr²', 'x = [−b ± √(b² − 4ac)] / 2a', 'sin²θ + cos²θ = 1', 'A = P(1 + r/100)ⁿ', 'tₙ = a + (n − 1)d', 'V = πr²h', 'log(MN) = log M + log N', '(a + b)² = a² + 2ab + b²', 'LCM × HCF = a × b', 'P(E) = favourable ÷ total', 'speed = distance ÷ time'];
+    const html = items.map(t => `<span>${t}</span>`).join('');
+    $('ticker').innerHTML = html + html;
+  })();
+
+  // Stagger class buttons
+  classBtns.forEach((b, i) => b.style.setProperty('--i', i));
+
+  // Scroll reveals, count-ups and the graph's first draw
+  function countUp(el) {
+    const end = +el.dataset.count; if (RM) { el.textContent = end; return; }
+    const t0 = performance.now(), dur = 1200;
+    const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function drawOnGraph() {
+    if (RM) return;
+    const t0 = performance.now(), dur = 1100;
+    const step = now => { const k = Math.min(1, (now - t0) / dur); renderGraph(gCur.a, gCur.b, gCur.c, k, false); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('main > section.block .head, .practice, .tools, .formulas, .ws-form, .builder, .res-grid, .stats, .progress-table').forEach(el => el.classList.add('rise'));
+  if ('IntersectionObserver' in window && !RM) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in'); io.unobserve(en.target);
+      if (en.target.classList.contains('tools')) drawOnGraph();
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.rise').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.rise').forEach(el => el.classList.add('in'));
+  document.querySelectorAll('[data-count]').forEach(countUp);
 
   // ---------- start ----------
   window.__shekha = { T, parseAnswer };
