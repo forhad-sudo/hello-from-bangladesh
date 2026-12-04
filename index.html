@@ -3,230 +3,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shekha: Learn with Claude</title>
-<meta name="description" content="A free guide for students and teachers in Bangladesh on learning and teaching with Claude, the AI assistant.">
+<title>Shekha Math: Classes 6 to 10</title>
+<meta name="description" content="Free maths practice for Bangladeshi students in Classes 6 to 10: endless problems with hints and worked solutions, graph and fraction tools, formula sheets, printable worksheets and smart ways to learn with Claude.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --green: #006A4E;
     --green-deep: #004A37;
+    --green-soft: #E3EFE8;
     --ink: #10251D;
-    --paper: #F2F6F1;
-    --paper-2: #E4ECE5;
+    --paper: #F4F7F2;
+    --line: #DCE6DE;
+    --grid: #E3EBE4;
     --muted: #56695F;
     --red: #F42A41;
+    --red-soft: #FDE7EA;
     --turmeric: #E3A82B;
+    --turmeric-soft: #FBF1DA;
     --white: #FFFFFF;
     --display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
     --body: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --wrap: 1120px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--ink);
-    background: var(--paper);
-    -webkit-font-smoothing: antialiased;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
   a { color: var(--green); text-underline-offset: 3px; }
-  a:hover { color: var(--green-deep); }
-  :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
-  .bn { font-family: var(--body); }
-  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--white); padding: .5rem 1rem; z-index: 10; }
+  :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--white); padding: .5rem 1rem; z-index: 20; }
   .skip:focus { left: 1rem; top: 1rem; }
+  button { font-family: inherit; }
+  sup, sub { font-size: .7em; line-height: 0; }
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .92em; margin: 0 .1em; }
+  .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .2em; }
+  .fr > span { padding: 0 .2em; }
 
   /* Header */
-  header.site {
-    position: sticky; top: 0; z-index: 5;
-    background: rgba(242, 246, 241, .92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--paper-2);
-  }
+  header.site { position: sticky; top: 0; z-index: 10; background: rgba(244,247,242,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
   .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
-  .brand-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px var(--green); }
-  .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
-  .brand-name span { font-weight: 500; color: var(--muted); font-size: 1rem; margin-left: .35rem; }
-  .nav ul { list-style: none; display: flex; gap: 1.5rem; }
-  .nav ul a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: .98rem; }
+  .brand-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px var(--green); }
+  .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.3rem; }
+  .brand-name span { font-weight: 500; color: var(--muted); font-size: 1rem; margin-left: .3rem; }
+  .nav ul { list-style: none; display: flex; gap: 1.25rem; }
+  .nav ul a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: .96rem; }
   .nav ul a:hover { color: var(--green); }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    font-family: var(--body); font-weight: 600; font-size: 1rem;
-    padding: .7rem 1.25rem; border-radius: 999px; text-decoration: none;
-    border: 2px solid var(--green); cursor: pointer; transition: background .15s, color .15s;
-  }
+  .class-pill { font-weight: 600; font-size: .92rem; background: var(--green-soft); color: var(--green); padding: .35rem .85rem; border-radius: 999px; white-space: nowrap; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 600; font-size: 1rem; padding: .62rem 1.15rem; border-radius: 999px; text-decoration: none; border: 2px solid var(--green); cursor: pointer; background: transparent; color: var(--green); transition: background .15s, color .15s; }
+  .btn:hover { background: var(--green); color: var(--white); }
   .btn-solid { background: var(--green); color: var(--white); }
-  .btn-solid:hover { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
-  .btn-line { background: transparent; color: var(--green); }
-  .btn-line:hover { background: var(--green); color: var(--white); }
-  .nav .btn { padding: .45rem 1rem; font-size: .95rem; }
+  .btn-solid:hover { background: var(--green-deep); border-color: var(--green-deep); }
+  .btn-quiet { border-color: var(--line); color: var(--ink); background: var(--white); }
+  .btn-quiet:hover { border-color: var(--green); background: var(--white); color: var(--green); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
 
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding: 4.5rem 0 5rem; }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
-  .hero h1 {
-    font-family: var(--display); font-weight: 800;
-    font-size: clamp(2.6rem, 6.2vw, 4.6rem);
-    line-height: 1.02; letter-spacing: -.025em;
-    max-width: 12ch;
-  }
-  .hero .bn-line { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.7rem); color: var(--green); margin-top: 1rem; }
-  .hero p.lede { margin-top: 1.25rem; font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
-  .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-
-  .stage { position: relative; min-height: 440px; display: flex; align-items: center; justify-content: center; }
-  .sun {
-    position: absolute; width: min(420px, 88%); aspect-ratio: 1; border-radius: 50%;
-    background: var(--red); top: 50%; left: 50%;
-    transform: translate(-46%, -50%);
-    animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes rise {
-    from { transform: translate(-46%, -10%); opacity: 0; }
-    to   { transform: translate(-46%, -50%); opacity: 1; }
-  }
-  .chat {
-    position: relative; width: min(390px, 100%);
-    background: var(--white); border-radius: 22px;
-    box-shadow: 0 24px 60px -20px rgba(16, 37, 29, .45);
-    padding: 1.1rem 1.1rem 1.3rem;
-    animation: settle .9s .5s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes settle { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .chat-top { display: flex; justify-content: space-between; align-items: center; padding: 0 .2rem .8rem; border-bottom: 1px solid var(--paper-2); margin-bottom: .9rem; }
-  .chat-top strong { font-family: var(--display); font-size: 1.05rem; }
-  .chat-top small { color: var(--muted); font-size: .85rem; }
-  .bubble { border-radius: 16px; padding: .7rem .95rem; font-size: .98rem; line-height: 1.6; }
-  .bubble + .bubble { margin-top: .7rem; }
-  .from-you { background: var(--green); color: var(--white); margin-left: 2.5rem; border-bottom-right-radius: 4px; }
-  .from-claude { background: var(--paper); border-bottom-left-radius: 4px; margin-right: 1rem; }
-  .from-claude b { color: var(--green); }
-  .chat-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); text-align: center; }
+  /* Hero: class picker on graph paper */
+  .hero { padding: 4rem 0 4.5rem; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; border-bottom: 1px solid var(--line); }
+  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 5.8vw, 4.3rem); line-height: 1.02; letter-spacing: -.025em; max-width: 15ch; }
+  .hero .bn-line { font-family: var(--display); font-weight: 600; color: var(--green); font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin-top: .8rem; }
+  .hero .lede { margin-top: 1rem; color: var(--muted); font-size: 1.15rem; max-width: 56ch; }
+  .picker-label { margin-top: 2.4rem; font-weight: 600; }
+  .classes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: .9rem; }
+  .class-btn { background: var(--white); border: 2px solid var(--line); border-radius: 22px; padding: 1.1rem .9rem 1rem; cursor: pointer; text-align: left; color: var(--ink); transition: border-color .15s, transform .15s; }
+  .class-btn:hover { border-color: var(--green); transform: translateY(-2px); }
+  .class-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: var(--white); }
+  .class-btn .num { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 7vw, 5rem); line-height: .9; letter-spacing: -.04em; display: block; }
+  .class-btn .bn { font-family: var(--display); font-weight: 600; font-size: 1.05rem; display: block; margin-top: .45rem; }
+  .class-btn .sub { font-size: .88rem; color: var(--muted); display: block; }
+  .class-btn[aria-pressed="true"] .sub { color: #CDE5DA; }
 
   /* Sections */
-  section.block { padding: 5rem 0; }
-  .head { max-width: 640px; margin-bottom: 2.75rem; }
-  .head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.08; letter-spacing: -.02em; }
-  .head .bn-sub { font-family: var(--display); font-weight: 600; color: var(--green); font-size: 1.2rem; margin-top: .35rem; }
-  .head p { margin-top: .9rem; color: var(--muted); font-size: 1.1rem; }
+  section.block { padding: 4.5rem 0; }
+  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .head { max-width: 680px; margin-bottom: 2.25rem; }
+  .head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 3.8vw, 2.6rem); line-height: 1.08; letter-spacing: -.02em; }
+  .head .bn-sub { font-family: var(--display); font-weight: 600; color: var(--green); font-size: 1.15rem; margin-top: .3rem; }
+  .head p { margin-top: .8rem; color: var(--muted); font-size: 1.08rem; }
 
-  /* Steps: a real sequence, so numbered */
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; position: relative; }
-  .steps::before { content: ""; position: absolute; top: 26px; left: 26px; right: 26px; height: 2px; background: var(--paper-2); }
-  .steps li { position: relative; counter-increment: step; }
-  .steps li::before {
-    content: counter(step); display: flex; align-items: center; justify-content: center;
-    width: 54px; height: 54px; border-radius: 50%;
-    background: var(--green); color: var(--white);
-    font-family: var(--display); font-weight: 800; font-size: 1.4rem;
-    position: relative; margin-bottom: 1.1rem; border: 6px solid var(--paper);
-  }
-  .steps h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
-  .steps p { color: var(--muted); margin-top: .4rem; font-size: 1rem; }
+  /* Practice */
+  .practice { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start; }
+  .topics h3 { font-size: .95rem; font-weight: 600; color: var(--muted); margin-bottom: .6rem; }
+  .topic-list { list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+  .topic-btn { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 12px; padding: .6rem .8rem; font-size: 1rem; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+  .topic-btn:hover { background: var(--green-soft); }
+  .topic-btn[aria-pressed="true"] { background: var(--green); color: var(--white); }
+  .topic-btn .score { font-size: .8rem; opacity: .8; white-space: nowrap; }
+  .mix-btn { margin-top: .75rem; width: 100%; }
 
-  /* Prompt comparisons */
-  .band { background: var(--white); }
-  .pairs { display: grid; gap: 1.5rem; }
-  .pair { display: grid; grid-template-columns: 1fr 1.6fr; border-radius: 18px; overflow: hidden; border: 1px solid var(--paper-2); }
-  .pair > div { padding: 1.4rem 1.5rem; }
-  .weak { background: var(--paper); }
-  .strong { background: #EAF3EE; border-left: 4px solid var(--green); }
-  .pair h3 { font-family: var(--body); font-size: .92rem; font-weight: 600; color: var(--muted); margin-bottom: .45rem; }
-  .strong h3 { color: var(--green); }
-  .pair q { quotes: none; font-size: 1.05rem; display: block; }
-  .weak q { color: var(--muted); }
-  .pair .why { margin-top: .7rem; font-size: .93rem; color: var(--muted); }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 1.75rem; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .crumb { font-size: .92rem; color: var(--muted); }
+  .crumb strong { color: var(--green); font-weight: 600; }
+  .streak { font-size: .92rem; font-weight: 600; color: var(--ink); }
+  .question { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.35; min-height: 3.5rem; }
+  .q-note { color: var(--muted); font-size: .95rem; margin-top: .45rem; }
+  .answer-row { display: flex; gap: .75rem; margin-top: 1.4rem; flex-wrap: wrap; align-items: center; }
+  .answer-row label { font-weight: 600; }
+  #answer { font: 600 1.2rem var(--body); padding: .6rem .9rem; border: 2px solid var(--line); border-radius: 12px; width: min(17rem, 100%); color: var(--ink); background: var(--paper); }
+  #answer:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px var(--green-soft); }
+  .confidence { margin-top: 1.2rem; }
+  .confidence p { font-size: .95rem; font-weight: 600; margin-bottom: .45rem; }
+  .seg { display: inline-flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; flex-wrap: wrap; }
+  .seg button { border: 0; background: var(--white); padding: .42rem .95rem; font-size: .93rem; font-weight: 500; cursor: pointer; color: var(--ink); }
+  .seg button + button { border-left: 2px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--turmeric); color: var(--ink); font-weight: 600; }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+  .feedback { margin-top: 1.25rem; border-radius: 14px; padding: .9rem 1.1rem; font-weight: 500; display: none; }
+  .feedback.show { display: block; }
+  .feedback.good { background: var(--green-soft); color: var(--green-deep); }
+  .feedback.bad { background: var(--red-soft); color: #8E1424; }
+  .feedback.info { background: var(--turmeric-soft); color: #6B4A0C; }
+  .reveal { margin-top: 1rem; border-left: 4px solid var(--turmeric); padding: .4rem 0 .4rem 1rem; display: none; }
+  .reveal.show { display: block; }
+  .reveal h4 { font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
+  .reveal ol { padding-left: 1.2rem; }
+  .reveal li { margin: .25rem 0; }
+  .claude-help { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: .95rem; color: var(--muted); display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
 
-  .tips { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
-  .tips h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
-  .tips h3::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--turmeric); margin-right: .55rem; vertical-align: .12em; }
-  .tips p { color: var(--muted); margin-top: .3rem; font-size: 1rem; }
+  /* Tools */
+  .tools { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; }
+  .tool h3 { font-family: var(--display); font-size: 1.45rem; font-weight: 700; }
+  .tool .tool-sub { color: var(--muted); font-size: .97rem; margin: .2rem 0 1rem; }
+  canvas { width: 100%; height: auto; display: block; border-radius: 14px; background: var(--white); border: 1px solid var(--line); }
+  .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  .sliders label { font-weight: 600; font-size: .95rem; display: flex; justify-content: space-between; }
+  .sliders input { width: 100%; accent-color: var(--green); }
+  .eq { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin-top: 1rem; }
+  .facts { list-style: none; margin-top: .5rem; display: grid; gap: .2rem; font-size: .98rem; color: var(--muted); }
+  .facts b { color: var(--ink); font-weight: 600; }
+  .frac-inputs { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+  .frac-in { display: inline-flex; flex-direction: column; align-items: center; gap: .2rem; }
+  .frac-in input { width: 4.2rem; text-align: center; font: 600 1.1rem var(--body); padding: .3rem; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); }
+  .frac-in hr { width: 4.2rem; border: 0; border-top: 2px solid var(--ink); }
+  .bar { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 2px solid var(--ink); margin-top: .6rem; background: var(--white); }
+  .bar span { flex: 1; border-right: 1.5px solid var(--ink); }
+  .bar span:last-child { border-right: 0; }
+  .bar span.on-a { background: var(--green); }
+  .bar span.on-b { background: var(--turmeric); }
+  .bar-label { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  .frac-result { margin-top: 1rem; font-weight: 600; }
 
-  /* Uses: two audiences side by side */
-  .uses { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .use-col h3 { font-family: var(--display); font-weight: 800; font-size: 1.9rem; letter-spacing: -.01em; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
-  .use-col h3 span { font-weight: 600; font-size: 1.15rem; color: var(--green); }
-  .use-col ul { list-style: none; margin-top: 1.2rem; }
-  .use-col li { padding: 1rem 0; border-top: 1px solid var(--paper-2); }
-  .use-col li:last-child { border-bottom: 1px solid var(--paper-2); }
-  .use-col li strong { display: block; font-size: 1.08rem; font-weight: 600; }
-  .use-col li span { color: var(--muted); font-size: 1rem; }
+  /* Formulas */
+  .formula-controls { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+  .formula-controls input { font: 1rem var(--body); padding: .55rem .9rem; border: 2px solid var(--line); border-radius: 999px; width: min(320px, 100%); background: var(--white); }
+  .formulas { columns: 2 340px; column-gap: 2.5rem; }
+  .formula { break-inside: avoid; padding: .85rem 0; border-top: 1px solid var(--line); }
+  .formula h4 { font-size: .95rem; font-weight: 600; color: var(--muted); }
+  .formula p { font-family: var(--display); font-weight: 600; font-size: 1.22rem; margin-top: .1rem; }
+  .formula small { display: block; color: var(--muted); font-size: .9rem; }
+  .empty { color: var(--muted); padding: 1rem 0; }
 
-  /* Prompt library */
-  .filters { display: flex; gap: .5rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
-  .filters button {
-    font: 600 .98rem var(--body); padding: .5rem 1.1rem; border-radius: 999px;
-    border: 2px solid var(--green); background: transparent; color: var(--green); cursor: pointer;
-  }
-  .filters button[aria-pressed="true"] { background: var(--green); color: var(--white); }
-  .library { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .prompt {
-    background: var(--white); border-radius: 16px; padding: 1.25rem 1.35rem;
-    display: flex; flex-direction: column; gap: .75rem; border: 1px solid var(--paper-2);
-  }
-  .prompt[hidden] { display: none; }
-  .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .prompt-head h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
-  .tag { font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; background: var(--paper); color: var(--green); white-space: nowrap; }
-  .tag.t { background: #FBF1DA; color: #7A5410; }
-  .prompt p.text { background: var(--paper); border-radius: 10px; padding: .85rem 1rem; font-size: .98rem; flex: 1; }
-  .copy {
-    align-self: flex-start; font: 600 .92rem var(--body); padding: .4rem .95rem; border-radius: 999px;
-    border: 2px solid var(--green); background: var(--white); color: var(--green); cursor: pointer; transition: background .15s, color .15s;
-  }
-  .copy:hover { background: var(--green); color: var(--white); }
-  .copy.done { background: var(--green); color: var(--white); }
-  .lib-note { margin-top: 1.25rem; color: var(--muted); font-size: .95rem; }
+  /* Worksheets */
+  .ws-form { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  fieldset { border: 0; }
+  legend { font-weight: 700; margin-bottom: .6rem; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1rem; }
+  .checks label { display: flex; gap: .5rem; align-items: flex-start; font-size: .98rem; cursor: pointer; }
+  .checks input { margin-top: .35rem; accent-color: var(--green); }
+  .ws-opts { display: grid; gap: 1rem; align-content: start; }
+  .ws-opts label { font-weight: 600; display: block; margin-bottom: .3rem; }
+  select, .num-in { font: 1rem var(--body); padding: .55rem .8rem; border: 2px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); min-width: 12rem; }
+  #worksheet-out { margin-top: 2rem; display: none; }
+  #worksheet-out.show { display: block; }
+  .ws-paper { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 2rem; }
+  .ws-paper h3 { font-family: var(--display); font-size: 1.6rem; font-weight: 800; }
+  .ws-meta { display: flex; gap: 2rem; flex-wrap: wrap; color: var(--muted); margin: .4rem 0 1.25rem; font-size: .95rem; }
+  .ws-paper ol { padding-left: 1.4rem; }
+  .ws-paper ol li { padding: .55rem 0 1.6rem; border-bottom: 1px dashed var(--line); }
+  .ws-key { margin-top: 2rem; }
+  .ws-key h4 { font-family: var(--display); font-size: 1.2rem; }
+  .ws-key ol li { padding: .2rem 0; border: 0; }
 
-  /* Responsible use */
-  .responsible { background: var(--green); color: var(--white); }
-  .responsible .head h2 { color: var(--white); }
-  .responsible .head .bn-sub { color: #CDE5DA; }
-  .responsible .head p { color: #D7E9E0; }
-  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; }
-  .rules h3 { font-family: var(--display); font-size: 1.35rem; font-weight: 700; }
-  .rules p { color: #D7E9E0; margin-top: .35rem; }
+  /* Claude prompts */
+  .builder { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; }
+  .builder .opts { display: grid; gap: 1rem; align-content: start; }
+  .builder label { font-weight: 600; display: block; margin-bottom: .3rem; }
+  .builder input[type=text] { font: 1rem var(--body); padding: .55rem .8rem; border: 2px solid var(--line); border-radius: 12px; width: 100%; background: var(--white); }
+  .prompt-out { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.35rem; white-space: pre-wrap; font-size: 1rem; min-height: 12rem; }
+  .prompt-actions { display: flex; gap: .6rem; margin-top: .9rem; flex-wrap: wrap; align-items: center; }
+  .status { font-size: .93rem; color: var(--muted); }
 
-  /* Closing */
-  .closing { text-align: left; }
-  .closing-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
-  .closing h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.05; letter-spacing: -.02em; }
-  .closing p { color: var(--muted); margin-top: .8rem; font-size: 1.1rem; max-width: 46ch; }
-  .closing .actions { display: flex; flex-direction: column; gap: .75rem; align-items: flex-start; }
+  /* Progress */
+  .stats { display: flex; gap: 3rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .stat b { font-family: var(--display); font-size: 2.6rem; font-weight: 800; display: block; line-height: 1; }
+  .stat span { color: var(--muted); font-size: .95rem; }
+  .calib { background: var(--turmeric-soft); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 2rem; color: #5A3E08; }
+  .progress-table { width: 100%; border-collapse: collapse; }
+  .progress-table th, .progress-table td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); font-size: .97rem; }
+  .progress-table th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  .meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; min-width: 90px; }
+  .meter i { display: block; height: 100%; background: var(--green); }
 
-  footer { border-top: 1px solid var(--paper-2); padding: 2.25rem 0 3rem; color: var(--muted); font-size: .93rem; }
+  footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: .93rem; border-top: 1px solid var(--line); }
   .foot { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-  .foot p { max-width: 60ch; }
-  .foot ul { list-style: none; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .foot p { max-width: 62ch; }
 
-  /* Responsive */
-  @media (max-width: 900px) {
-    .hero-grid, .uses, .closing-inner { grid-template-columns: 1fr; }
-    .stage { min-height: 400px; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .steps::before { display: none; }
-    .tips { grid-template-columns: 1fr 1fr; }
-    .library { grid-template-columns: 1fr; }
+  @media (max-width: 980px) {
     .nav ul { display: none; }
+    .practice, .tools, .ws-form, .builder { grid-template-columns: 1fr; }
+    .topic-list { flex-direction: row; flex-wrap: wrap; }
+    .topic-btn { width: auto; border: 1px solid var(--line); background: var(--white); }
   }
-  @media (max-width: 620px) {
-    .hero { padding: 3rem 0 3.5rem; }
-    section.block { padding: 3.75rem 0; }
-    .steps, .tips, .rules { grid-template-columns: 1fr; }
-    .pair { grid-template-columns: 1fr; }
-    .strong { border-left: 0; border-top: 4px solid var(--green); }
+  @media (max-width: 640px) {
+    .classes { grid-template-columns: repeat(5, 1fr); gap: .45rem; }
+    .class-btn { padding: .7rem .4rem; border-radius: 14px; text-align: center; }
+    .class-btn .sub { display: none; }
+    .class-btn .bn { font-size: .85rem; }
+    .card { padding: 1.25rem; }
+    .sliders, .checks { grid-template-columns: 1fr; }
+    section.block { padding: 3.25rem 0; }
     .brand-name span { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+  @media print {
+    body.print-ws > *:not(main), body.print-ws main > *:not(#worksheets) { display: none !important; }
+    body.print-ws #worksheets .head, body.print-ws #worksheets .ws-form, body.print-ws .no-print { display: none !important; }
+    body.print-ws section.block { padding: 0; border: 0; }
+    body.print-ws .ws-paper { border: 0; padding: 0; }
+    body.print-ws .ws-key { break-before: page; }
+    body { background: #fff; }
   }
 </style>
 </head>
@@ -235,287 +234,700 @@
 
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Shekha home">
+    <a class="brand" href="#top" aria-label="Shekha Math home">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-name">শেখা <span>Shekha</span></span>
+      <span class="brand-name">শেখা <span>Shekha Math</span></span>
     </a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#start">Get started</a></li>
-        <li><a href="#prompts">Better prompts</a></li>
-        <li><a href="#uses">Students &amp; teachers</a></li>
-        <li><a href="#library">Prompt library</a></li>
-        <li><a href="#responsible">Use it well</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#formulas">Formulas</a></li>
+        <li><a href="#worksheets">Worksheets</a></li>
+        <li><a href="#claude">Learn with Claude</a></li>
+        <li><a href="#progress">My progress</a></li>
       </ul>
     </nav>
-    <a class="btn btn-solid" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+    <span class="class-pill" id="class-pill" aria-live="polite">Class 6</span>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Learn anything, in your own language.</h1>
-        <p class="bn-line" lang="bn">যেকোনো কিছু শিখুন, নিজের ভাষায়।</p>
-        <p class="lede">A free guide for students and teachers in Bangladesh on learning with Claude, an AI assistant that can explain, quiz and give feedback in Bangla or English.</p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#start">Start learning</a>
-          <a class="btn btn-line" href="#library">Browse ready-made prompts</a>
-        </div>
-      </div>
-      <div class="stage" aria-label="Example conversation with Claude">
-        <div class="sun" aria-hidden="true"></div>
-        <div class="chat">
-          <div class="chat-top"><strong>Claude</strong><small>Example conversation</small></div>
-          <p class="bubble from-you" lang="bn">সালোকসংশ্লেষণ সহজ করে বুঝিয়ে দাও। আমি অষ্টম শ্রেণিতে পড়ি।</p>
-          <p class="bubble from-claude" lang="bn">অবশ্যই! গাছ <b>সূর্যের আলো</b>, <b>পানি</b> আর বাতাসের <b>কার্বন ডাই-অক্সাইড</b> দিয়ে নিজের খাবার তৈরি করে, আর অক্সিজেন ছেড়ে দেয়। ধানক্ষেতের প্রতিটি সবুজ পাতা যেন একটি ছোট রান্নাঘর। এবার তোমাকে একটা প্রশ্ন করি?</p>
-          <p class="chat-note">Ask in Bangla or English. Claude answers in the language you use.</p>
-        </div>
+    <div class="wrap">
+      <h1>Maths for Classes 6 to 10, one problem at a time.</h1>
+      <p class="bn-line" lang="bn">ষষ্ঠ থেকে দশম শ্রেণির গণিত, ধাপে ধাপে।</p>
+      <p class="lede">Endless practice problems with hints and worked solutions, visual tools, formula sheets and printable worksheets. Made for students in Bangladesh, free and without an account.</p>
+      <p class="picker-label" id="picker-label">Which class are you in?</p>
+      <div class="classes" role="group" aria-labelledby="picker-label">
+        <button class="class-btn" type="button" data-class="6"><span class="num">6</span><span class="bn" lang="bn">ষষ্ঠ শ্রেণি</span><span class="sub">Fractions, LCM, percentages</span></button>
+        <button class="class-btn" type="button" data-class="7"><span class="num">7</span><span class="bn" lang="bn">সপ্তম শ্রেণি</span><span class="sub">Equations, ratio, powers</span></button>
+        <button class="class-btn" type="button" data-class="8"><span class="num">8</span><span class="bn" lang="bn">অষ্টম শ্রেণি</span><span class="sub">Profit and loss, Pythagoras</span></button>
+        <button class="class-btn" type="button" data-class="9"><span class="num">9</span><span class="bn" lang="bn">নবম শ্রেণি</span><span class="sub">Quadratics, logarithms</span></button>
+        <button class="class-btn" type="button" data-class="10"><span class="num">10</span><span class="bn" lang="bn">দশম শ্রেণি</span><span class="sub">Trigonometry, SSC revision</span></button>
       </div>
     </div>
   </section>
 
-  <section class="block" id="start">
+  <section class="block" id="practice">
     <div class="wrap">
       <div class="head">
-        <h2>Get started in four steps</h2>
-        <p class="bn-sub" lang="bn">শুরু করুন</p>
-        <p>You only need a phone or computer and an internet connection.</p>
+        <h2>Practice</h2>
+        <p class="bn-sub" lang="bn">অনুশীলন</p>
+        <p>Pick a topic and solve. Every problem is new, so you can practise as long as you like. Before you check, say how sure you are; learning to judge your own understanding is a skill too.</p>
       </div>
-      <ol class="steps">
-        <li>
-          <h3>Open Claude</h3>
-          <p>Go to <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> in your browser, or install the Claude app on your phone or computer.</p>
-        </li>
-        <li>
-          <h3>Create an account</h3>
-          <p>Sign up with your email or Google account. A free plan lets you begin; check claude.ai for current plans.</p>
-        </li>
-        <li>
-          <h3>Ask your first question</h3>
-          <p>Type in Bangla or English. You can also attach a photo of your notes or a PDF of a chapter.</p>
-        </li>
-        <li>
-          <h3>Keep the conversation going</h3>
-          <p>Follow up with “make it simpler”, “give me an example” or “quiz me”. Learning happens in the back-and-forth.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block band" id="prompts">
-    <div class="wrap">
-      <div class="head">
-        <h2>Ask better, learn more</h2>
-        <p class="bn-sub" lang="bn">ভালো প্রশ্ন লিখুন</p>
-        <p>The more Claude knows about you and what you need, the more useful its answer. Compare these.</p>
-      </div>
-      <div class="pairs">
-        <div class="pair">
-          <div class="weak"><h3>Vague</h3><q>Explain photosynthesis.</q></div>
-          <div class="strong">
-            <h3>Clear</h3>
-            <q>I’m a Class 8 student in Bangladesh. Explain photosynthesis in simple Bangla, use an example from a rice field, then ask me three questions to check I understood.</q>
-            <p class="why">Says who you are, which language and level, gives a local example, and asks to be tested.</p>
-          </div>
+      <div class="practice">
+        <div class="topics">
+          <h3 id="topics-title">Class 6 topics</h3>
+          <ul class="topic-list" id="topic-list"></ul>
+          <button class="btn btn-quiet mix-btn" type="button" id="mix-btn">Mixed practice</button>
         </div>
-        <div class="pair">
-          <div class="weak"><h3>Vague</h3><q>Fix my essay.</q></div>
-          <div class="strong">
-            <h3>Clear</h3>
-            <q>Here is my HSC English essay on climate change. Don’t rewrite it. Point out the three biggest grammar problems and explain how I can fix each one myself.</q>
-            <p class="why">Keeps the work yours: you get feedback to learn from, not a replacement essay.</p>
+        <div class="card" aria-live="polite">
+          <div class="card-top">
+            <p class="crumb" id="crumb"></p>
+            <p class="streak" id="streak">Streak: 0</p>
           </div>
-        </div>
-        <div class="pair">
-          <div class="weak"><h3>Vague</h3><q>Make a lesson plan.</q></div>
-          <div class="strong">
-            <h3>Clear</h3>
-            <q>Create a 40-minute lesson plan on fractions for Class 5 with 45 students and no projector. Include a group activity and a five-question exit quiz with answers.</q>
-            <p class="why">Gives the real classroom: time, class size and resources, so the plan actually works.</p>
+          <p class="question" id="question"></p>
+          <p class="q-note" id="q-note"></p>
+          <form class="answer-row" id="answer-form" autocomplete="off">
+            <label for="answer">Your answer</label>
+            <input id="answer" type="text" inputmode="decimal" placeholder="e.g. 12, -3, 2.5 or 3/4">
+          </form>
+          <div class="confidence">
+            <p id="conf-label">How sure are you?</p>
+            <div class="seg" role="group" aria-labelledby="conf-label" id="conf">
+              <button type="button" data-c="guess" aria-pressed="false">Guessing</button>
+              <button type="button" data-c="fair" aria-pressed="false">Fairly sure</button>
+              <button type="button" data-c="sure" aria-pressed="false">Certain</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-solid" type="button" id="check-btn">Check answer</button>
+            <button class="btn" type="button" id="hint-btn">Show a hint</button>
+            <button class="btn" type="button" id="sol-btn">Show solution</button>
+            <button class="btn btn-quiet" type="button" id="next-btn">Next problem</button>
+          </div>
+          <div class="feedback" id="feedback" role="status"></div>
+          <div class="reveal" id="hint-box"><h4>Hint</h4><p id="hint-text"></p></div>
+          <div class="reveal" id="sol-box"><h4>Worked solution</h4><ol id="sol-steps"></ol></div>
+          <div class="claude-help">
+            <span>Still confused? Ask Claude to explain this problem step by step.</span>
+            <button class="btn btn-quiet" type="button" id="ask-claude-btn">Copy a prompt for Claude</button>
+            <span class="status" id="ask-status" role="status"></span>
           </div>
         </div>
       </div>
-
-      <div class="tips">
-        <div><h3>Say who you are</h3><p>Your class, subject and level help Claude pitch the answer right.</p></div>
-        <div><h3>Say what you want back</h3><p>A summary, a table, ten practice questions, or a step-by-step solution.</p></div>
-        <div><h3>Ask it to teach</h3><p>“Guide me with hints, don’t give me the answer” turns Claude into a tutor.</p></div>
-        <div><h3>Share your material</h3><p>Upload your textbook page or notes so answers follow your syllabus.</p></div>
-        <div><h3>Iterate</h3><p>If an answer misses, say what to change. You don’t need to start over.</p></div>
-        <div><h3>Check what matters</h3><p>Confirm key facts, dates and formulas against your textbook.</p></div>
-      </div>
     </div>
   </section>
 
-  <section class="block" id="uses">
+  <section class="block alt" id="tools">
     <div class="wrap">
       <div class="head">
-        <h2>What you can do with it</h2>
-        <p class="bn-sub" lang="bn">শিক্ষার্থী ও শিক্ষকদের জন্য</p>
+        <h2>See the maths</h2>
+        <p class="bn-sub" lang="bn">দেখে বুঝুন</p>
+        <p>Move the sliders and watch how the graph changes. Compare fractions by seeing them.</p>
       </div>
-      <div class="uses">
-        <div class="use-col">
-          <h3>Students <span lang="bn">শিক্ষার্থী</span></h3>
-          <ul>
-            <li><strong>Understand a hard topic</strong><span>Get the same idea explained three different ways until it clicks.</span></li>
-            <li><strong>Practise before exams</strong><span>Ask for SSC or HSC-style questions, then get feedback on your answers.</span></li>
-            <li><strong>Improve your writing</strong><span>Get comments on grammar, structure and argument, without having it written for you.</span></li>
-            <li><strong>Practise English</strong><span>Have a conversation, then ask Claude to point out your mistakes gently.</span></li>
-            <li><strong>Plan your study time</strong><span>Turn your exam routine into a realistic weekly plan.</span></li>
-          </ul>
+      <div class="tools">
+        <div class="tool card">
+          <h3>Graph plotter</h3>
+          <p class="tool-sub">For lines (set a = 0) and parabolas. Classes 8 to 10.</p>
+          <canvas id="graph" width="640" height="440" aria-label="Graph of the equation"></canvas>
+          <div class="sliders">
+            <div><label for="ga">a <output id="ga-v">1</output></label><input id="ga" type="range" min="-3" max="3" step="0.5" value="1"></div>
+            <div><label for="gb">b <output id="gb-v">0</output></label><input id="gb" type="range" min="-8" max="8" step="1" value="0"></div>
+            <div><label for="gc">c <output id="gc-v">-4</output></label><input id="gc" type="range" min="-10" max="10" step="1" value="-4"></div>
+          </div>
+          <p class="eq" id="g-eq"></p>
+          <ul class="facts" id="g-facts"></ul>
         </div>
-        <div class="use-col">
-          <h3>Teachers <span lang="bn">শিক্ষক</span></h3>
-          <ul>
-            <li><strong>Plan lessons</strong><span>Draft lesson plans that fit your class size, time and resources.</span></li>
-            <li><strong>Build question banks</strong><span>Create MCQs, short questions and creative questions with answer keys.</span></li>
-            <li><strong>Adapt for every learner</strong><span>Rewrite one reading at three difficulty levels for a mixed class.</span></li>
-            <li><strong>Write rubrics and feedback</strong><span>Create clear marking criteria and constructive comments faster.</span></li>
-            <li><strong>Work across Bangla and English</strong><span>Translate and explain materials for bilingual classrooms.</span></li>
-          </ul>
+        <div class="tool card">
+          <h3>Fraction visualizer</h3>
+          <p class="tool-sub">Compare and add two fractions. Classes 6 and 7.</p>
+          <div class="frac-inputs">
+            <div class="frac-in"><input id="fa-n" type="number" min="0" max="12" value="2" aria-label="First fraction numerator"><hr><input id="fa-d" type="number" min="1" max="12" value="3" aria-label="First fraction denominator"></div>
+            <span style="font-weight:700;font-size:1.3rem">and</span>
+            <div class="frac-in"><input id="fb-n" type="number" min="0" max="12" value="3" aria-label="Second fraction numerator"><hr><input id="fb-d" type="number" min="1" max="12" value="4" aria-label="Second fraction denominator"></div>
+          </div>
+          <div id="bar-a" class="bar" aria-hidden="true"></div>
+          <p class="bar-label" id="bar-a-label"></p>
+          <div id="bar-b" class="bar" aria-hidden="true"></div>
+          <p class="bar-label" id="bar-b-label"></p>
+          <p class="frac-result" id="frac-result"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block band" id="library">
+  <section class="block" id="formulas">
     <div class="wrap">
       <div class="head">
-        <h2>Prompt library</h2>
-        <p class="bn-sub" lang="bn">প্রম্পট সংগ্রহ</p>
-        <p>Copy a prompt, paste it into Claude, and replace the parts in square brackets.</p>
+        <h2>Formula sheets</h2>
+        <p class="bn-sub" lang="bn">সূত্র</p>
+        <p>The key formulas for your class in one place. Search to find one fast.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter prompts">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="student" aria-pressed="false">For students</button>
-        <button type="button" data-filter="teacher" aria-pressed="false">For teachers</button>
+      <div class="formula-controls">
+        <label class="sr" for="f-search" style="font-weight:600">Search</label>
+        <input id="f-search" type="search" placeholder="Try “area”, “interest” or “sin”">
+        <span class="status" id="f-count"></span>
       </div>
-      <div class="library" id="library-list">
-        <article class="prompt" data-for="student">
-          <div class="prompt-head"><h3>Explain like a tutor</h3><span class="tag">Student</span></div>
-          <p class="text">I’m in [class] studying [subject]. Explain [topic] simply in [Bangla/English] with one everyday example from Bangladesh. Then ask me two questions to check my understanding.</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-        <article class="prompt" data-for="student">
-          <div class="prompt-head"><h3>Exam practice</h3><span class="tag">Student</span></div>
-          <p class="text">Give me five [SSC/HSC]-style questions on [chapter]. Ask them one at a time, wait for my answer, then tell me what I got right and what to improve.</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-        <article class="prompt" data-for="student">
-          <div class="prompt-head"><h3>Hints, not answers</h3><span class="tag">Student</span></div>
-          <p class="text">I’m stuck on this problem: [paste problem]. Don’t solve it for me. Give me one hint at a time and let me try after each one.</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-        <article class="prompt" data-for="student">
-          <div class="prompt-head"><h3>Writing feedback</h3><span class="tag">Student</span></div>
-          <p class="text">Here is my [essay/paragraph/application]: [paste text]. Don’t rewrite it. List the three most important improvements and explain why each matters.</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-        <article class="prompt" data-for="teacher">
-          <div class="prompt-head"><h3>Lesson plan</h3><span class="tag t">Teacher</span></div>
-          <p class="text">Create a [40]-minute lesson plan on [topic] for [class] with [number] students and [resources available]. Include learning outcomes, a group activity and a short exit quiz with answers.</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-        <article class="prompt" data-for="teacher">
-          <div class="prompt-head"><h3>Question bank</h3><span class="tag t">Teacher</span></div>
-          <p class="text">Write [10] multiple-choice and [5] short-answer questions on [chapter] for [class], with an answer key. Mix easy, medium and hard questions and label each.</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-        <article class="prompt" data-for="teacher">
-          <div class="prompt-head"><h3>Three reading levels</h3><span class="tag t">Teacher</span></div>
-          <p class="text">Rewrite this passage at three levels (beginner, intermediate and advanced) for [class], keeping the key facts the same: [paste passage].</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-        <article class="prompt" data-for="teacher">
-          <div class="prompt-head"><h3>Marking rubric</h3><span class="tag t">Teacher</span></div>
-          <p class="text">Create a simple 4-level marking rubric for a [assignment type] on [topic] for [class]. Use clear, student-friendly language for each level.</p>
-          <button class="copy" type="button">Copy prompt</button>
-        </article>
-      </div>
-      <p class="lib-note" id="copy-status" role="status" aria-live="polite"></p>
+      <div class="formulas" id="formula-list"></div>
     </div>
   </section>
 
-  <section class="block responsible" id="responsible">
+  <section class="block alt" id="worksheets">
     <div class="wrap">
       <div class="head">
-        <h2>Use it well</h2>
-        <p class="bn-sub" lang="bn">দায়িত্বশীল ব্যবহার</p>
-        <p>AI is a powerful study partner. These habits keep your learning honest and safe.</p>
+        <h2>Worksheet maker</h2>
+        <p class="bn-sub" lang="bn">শিক্ষকদের জন্য ওয়ার্কশিট</p>
+        <p>For teachers and parents: choose topics, make a fresh worksheet with an answer key, and print it. Every worksheet is different, so each student can get their own.</p>
       </div>
-      <div class="rules">
-        <div><h3>Do your own work</h3><p>Use Claude to understand and practise, not to submit work that isn’t yours. Follow your school’s or university’s rules on AI.</p></div>
-        <div><h3>Check the facts</h3><p>Claude can make mistakes. Confirm important facts, figures and formulas with your textbook or teacher.</p></div>
-        <div><h3>Protect privacy</h3><p>Don’t share phone numbers, passwords, ID numbers or students’ personal records in a chat.</p></div>
-        <div><h3>Keep thinking</h3><p>Try first, then ask. The goal is a stronger mind, not a shortcut around it.</p></div>
+      <form class="ws-form" id="ws-form">
+        <fieldset>
+          <legend id="ws-legend">Class 6 topics</legend>
+          <div class="checks" id="ws-topics"></div>
+        </fieldset>
+        <div class="ws-opts">
+          <div><label for="ws-count">Number of questions</label><select id="ws-count"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></div>
+          <div><label for="ws-title">Worksheet title</label><input class="num-in" id="ws-title" type="text" value="Maths practice"></div>
+          <div class="prompt-actions"><button class="btn btn-solid" type="submit">Make worksheet</button><span class="status" id="ws-status" role="status"></span></div>
+        </div>
+      </form>
+      <div id="worksheet-out">
+        <div class="prompt-actions no-print" style="margin-bottom:1rem"><button class="btn btn-solid" type="button" id="ws-print">Print worksheet</button><button class="btn btn-quiet" type="button" id="ws-again">Make another</button></div>
+        <div class="ws-paper" id="ws-paper"></div>
       </div>
     </div>
   </section>
 
-  <section class="block closing">
-    <div class="wrap closing-inner">
-      <div>
-        <h2>Your first question is the hardest one.</h2>
-        <p>Open Claude, pick a topic from today’s class, and ask it to explain it to you in your own words.</p>
+  <section class="block" id="claude">
+    <div class="wrap">
+      <div class="head">
+        <h2>Learn maths with Claude</h2>
+        <p class="bn-sub" lang="bn">Claude-এর সাথে গণিত শিখুন</p>
+        <p>Claude is an AI assistant that can explain maths in Bangla or English. Used well, it is a patient tutor. Build a prompt here, copy it, and paste it into <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>.</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-solid" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
-        <a class="btn btn-line" href="https://support.claude.com" target="_blank" rel="noopener">Read the official help centre</a>
+      <div class="builder">
+        <div class="opts">
+          <div><label for="pb-class">Class</label><select id="pb-class"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></div>
+          <div><label for="pb-topic">Topic</label><input id="pb-topic" type="text" value="Fractions"></div>
+          <div><label for="pb-mode">I want Claude to</label>
+            <select id="pb-mode">
+              <option value="explain">Explain the topic from the start</option>
+              <option value="hints">Give me hints on a problem, not the answer</option>
+              <option value="check">Check my working and find my mistake</option>
+              <option value="test">Give me a practice test</option>
+              <option value="life">Show how it is used in real life</option>
+            </select></div>
+          <div><label for="pb-lang">Language</label><select id="pb-lang"><option value="Bangla">Bangla</option><option value="English">English</option><option value="Bangla with English maths terms">Bangla, with English maths terms</option></select></div>
+        </div>
+        <div>
+          <p class="prompt-out" id="pb-out" aria-live="polite"></p>
+          <div class="prompt-actions">
+            <button class="btn btn-solid" type="button" id="pb-copy">Copy prompt</button>
+            <a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+            <span class="status" id="pb-status" role="status"></span>
+          </div>
+          <p class="status" style="margin-top:1rem">Use Claude to understand, not to copy homework answers. Claude can make mistakes, so check important answers against your textbook. This site is independent and not affiliated with Anthropic.</p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="progress">
+    <div class="wrap">
+      <div class="head">
+        <h2>My progress</h2>
+        <p class="bn-sub" lang="bn">আমার অগ্রগতি</p>
+        <p>Saved only in this browser, on this device. Nothing is sent anywhere.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="st-total">0</b><span>problems answered</span></div>
+        <div class="stat"><b id="st-acc">0%</b><span>answered correctly</span></div>
+        <div class="stat"><b id="st-best">0</b><span>best streak</span></div>
+      </div>
+      <p class="calib" id="calib">Rate how sure you are before checking, and this box will show how well your confidence matches your results.</p>
+      <table class="progress-table">
+        <thead><tr><th>Topic</th><th>Class</th><th>Answered</th><th>Correct</th><th>Accuracy</th></tr></thead>
+        <tbody id="progress-body"></tbody>
+      </table>
+      <div class="prompt-actions" style="margin-top:1.25rem"><button class="btn btn-quiet" type="button" id="reset-btn">Reset my progress</button><span class="status" id="reset-status" role="status"></span></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <p>Shekha is an independent, non-commercial learning guide made in Bangladesh. It is not affiliated with or endorsed by Anthropic. Claude is a product of Anthropic.</p>
-    <ul>
-      <li><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></li>
-      <li><a href="https://support.claude.com" target="_blank" rel="noopener">Help centre</a></li>
-    </ul>
+    <p>Shekha Math is an independent, non-commercial learning site made in Bangladesh. Topics follow what students typically study in Classes 6 to 10; check your textbook for your exact syllabus. Not affiliated with or endorsed by Anthropic. Claude is a product of Anthropic.</p>
+    <p><a href="#top">Back to top</a></p>
   </div>
 </footer>
 
 <script>
-  // Prompt filters
-  const filterButtons = document.querySelectorAll('.filters button');
-  const prompts = document.querySelectorAll('.prompt');
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      prompts.forEach(p => { p.hidden = !(f === 'all' || p.dataset.for === f); });
+(() => {
+  // ---------- helpers ----------
+  const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const lcm = (a, b) => a / gcd(a, b) * b;
+  const r2 = x => Math.round(x * 100) / 100;
+  const fmtNum = x => (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const tk = x => 'Tk ' + fmtNum(x);
+  const neg = x => x < 0 ? `(${x})`.replace('-', '−') : String(x);
+  const sgn = x => String(x).replace('-', '−');
+  const F = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return d === 1 ? sgn(n) : `<span class="fr"><span>${sgn(n)}</span><span>${d}</span></span>`; };
+  const Ft = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return d === 1 ? String(n) : `${n}/${d}`; };
+  const term = (coef, v, first) => { if (coef === 0) return ''; const s = coef < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); const a = Math.abs(coef); return s + (a === 1 && v ? '' : a) + v; };
+  const names = ['Rina', 'Karim', 'Tania', 'Rafi', 'Nusrat', 'Sakib', 'Mim', 'Arif', 'Joya', 'Imran', 'Shuvo', 'Laboni'];
+  const places = ['Dhaka', 'Chattogram', 'Sylhet', 'Rajshahi', 'Khulna', 'Barishal', 'Rangpur', 'Mymensingh', 'Cumilla'];
+  const two = () => { const a = pick(names); let b = pick(names); while (b === a) b = pick(names); return [a, b]; };
+
+  // ---------- problem generators ----------
+  // Each returns { q, a, hint, steps, note?, tol? }. q and steps may contain HTML.
+  const T = [
+    // Class 6
+    { id: 'c6-int', c: 6, name: 'Integers', gen() {
+      const a = ri(-15, 15), b = ri(2, 15), c = ri(-12, -1), ans = a + b - c;
+      return { q: `Evaluate: ${neg(a)} + ${b} − ${neg(c)}`, a: ans,
+        hint: 'Subtracting a negative number is the same as adding a positive number.',
+        steps: [`− ${neg(c)} = + ${-c}`, `${neg(a)} + ${b} = ${sgn(a + b)}`, `${sgn(a + b)} + ${-c} = <b>${sgn(ans)}</b>`] }; } },
+    { id: 'c6-frac', c: 6, name: 'Adding fractions', gen() {
+      const b = pick([2, 3, 4, 5, 6, 8]); let d = pick([3, 4, 5, 6, 9, 10]); if (d === b) d = b + 1;
+      const a = ri(1, b - 1), c = ri(1, d - 1), l = lcm(b, d), n = a * l / b + c * l / d;
+      return { q: `Add: ${F(a, b)} + ${F(c, d)}`, a: n / l, note: 'Give your answer as a fraction in lowest terms, like 7/12, or as a mixed decimal.',
+        hint: `Find the LCM of ${b} and ${d} and use it as the common denominator.`,
+        steps: [`LCM of ${b} and ${d} is ${l}.`, `${F(a, b)} = ${F_raw(a * l / b, l)} and ${F(c, d)} = ${F_raw(c * l / d, l)}`, `Add numerators: ${F_raw(n, l)}`, `In lowest terms: <b>${F(n, l)}</b>`] }; } },
+    { id: 'c6-lcm', c: 6, name: 'LCM', gen() {
+      const h = pick([2, 3, 4, 5, 6]), x = h * ri(2, 9), y = h * ri(2, 9); const L = lcm(x, y), G = gcd(x, y);
+      if (x === y) return this.gen();
+      return { q: `Find the LCM of ${x} and ${y}.`, a: L,
+        hint: 'LCM × HCF = the product of the two numbers. Find the HCF first.',
+        steps: [`HCF of ${x} and ${y} is ${G}.`, `LCM = (${x} × ${y}) ÷ ${G}`, `= ${x * y} ÷ ${G} = <b>${L}</b>`] }; } },
+    { id: 'c6-hcf', c: 6, name: 'HCF', gen() {
+      const h = ri(2, 12), x = h * ri(2, 9), y = h * ri(2, 9); if (x === y) return this.gen(); const G = gcd(x, y);
+      return { q: `Find the HCF of ${x} and ${y}.`, a: G,
+        hint: 'List the factors of the smaller number and find the largest one that also divides the bigger number.',
+        steps: [`${x} = ${G} × ${x / G}`, `${y} = ${G} × ${y / G}`, `${x / G} and ${y / G} share no common factor, so HCF = <b>${G}</b>`] }; } },
+    { id: 'c6-pct', c: 6, name: 'Percentages', gen() {
+      const p = pick([5, 10, 12, 15, 20, 25, 30, 40, 50, 75]), y = ri(2, 40) * 20, [n] = two(), ans = p * y / 100;
+      return { q: `${n} saves ${p}% of a Tk ${y.toLocaleString()} scholarship. How many taka does ${n} save?`, a: ans, note: 'Answer in taka (just the number).',
+        hint: `${p}% means ${p} out of every 100. Multiply ${y} by ${p}/100.`,
+        steps: [`${p}% of ${y} = ${y} × ${p} ÷ 100`, `= ${y * p} ÷ 100 = <b>${fmtNum(ans)}</b> taka`] }; } },
+    { id: 'c6-rect', c: 6, name: 'Area and perimeter', gen() {
+      const l = ri(6, 40), w = ri(3, l - 1), ask = pick(['area', 'perimeter']);
+      const ans = ask === 'area' ? l * w : 2 * (l + w);
+      return { q: `A rectangular pond in a village is ${l} m long and ${w} m wide. Find its ${ask}.`, a: ans, note: ask === 'area' ? 'Answer in square metres.' : 'Answer in metres.',
+        hint: ask === 'area' ? 'Area of a rectangle = length × width.' : 'Perimeter of a rectangle = 2 × (length + width).',
+        steps: ask === 'area' ? [`Area = ${l} × ${w}`, `= <b>${ans}</b> m²`] : [`Perimeter = 2 × (${l} + ${w})`, `= 2 × ${l + w} = <b>${ans}</b> m`] }; } },
+    // Class 7
+    { id: 'c7-lin', c: 7, name: 'Linear equations', gen() {
+      const x = ri(-9, 12), a = ri(2, 9), b = ri(-20, 20) || 5, c = a * x + b;
+      return { q: `Solve for x: ${a}x ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${sgn(c)}`, a: x,
+        hint: `Move the constant to the right-hand side first, then divide by ${a}.`,
+        steps: [`${a}x = ${sgn(c)} ${b < 0 ? '+' : '−'} ${Math.abs(b)} = ${sgn(c - b)}`, `x = ${sgn(c - b)} ÷ ${a} = <b>${sgn(x)}</b>`] }; } },
+    { id: 'c7-ratio', c: 7, name: 'Ratio and proportion', gen() {
+      const a = ri(1, 5), b = ri(a + 1, 9), k = ri(3, 25) * 10, N = (a + b) * k, [p1, p2] = two();
+      return { q: `${p1} and ${p2} share Tk ${N.toLocaleString()} in the ratio ${a} : ${b}. How much does ${p2} get?`, a: b * k, note: 'Answer in taka.',
+        hint: `Add the ratio parts: ${a} + ${b}. Then find the value of one part.`,
+        steps: [`Total parts = ${a} + ${b} = ${a + b}`, `One part = ${N} ÷ ${a + b} = ${k}`, `${p2} gets ${b} parts = ${b} × ${k} = <b>Tk ${(b * k).toLocaleString()}</b>`] }; } },
+    { id: 'c7-pow', c: 7, name: 'Indices (powers)', gen() {
+      const base = pick([2, 2, 3, 5, 10]), max = { 2: 10, 3: 6, 5: 4, 10: 5 }[base], m = ri(1, max - 1), n = ri(1, max - m), ans = base ** (m + n);
+      return { q: `Find the value of ${base}<sup>${m}</sup> × ${base}<sup>${n}</sup>`, a: ans,
+        hint: 'When you multiply powers with the same base, add the indices: aᵐ × aⁿ = aᵐ⁺ⁿ.',
+        steps: [`${base}<sup>${m}</sup> × ${base}<sup>${n}</sup> = ${base}<sup>${m}+${n}</sup> = ${base}<sup>${m + n}</sup>`, `= <b>${ans.toLocaleString()}</b>`] }; } },
+    { id: 'c7-sqrt', c: 7, name: 'Square roots', gen() {
+      const n = ri(4, 35);
+      return { q: `Find √${n * n}`, a: n,
+        hint: `Which whole number multiplied by itself gives ${n * n}? Try numbers near ${Math.round(Math.sqrt(n * n) / 10) * 10}.`,
+        steps: [`${n} × ${n} = ${n * n}`, `So √${n * n} = <b>${n}</b>`] }; } },
+    { id: 'c7-angle', c: 7, name: 'Angles of a triangle', gen() {
+      const A = ri(25, 95), B = ri(20, 155 - A), C = 180 - A - B;
+      return { q: `Two angles of a triangle are ${A}° and ${B}°. Find the third angle.`, a: C, note: 'Answer in degrees.',
+        hint: 'The three angles of any triangle add up to 180°.',
+        steps: [`${A}° + ${B}° = ${A + B}°`, `Third angle = 180° − ${A + B}° = <b>${C}°</b>`] }; } },
+    { id: 'c7-rat', c: 7, name: 'Multiplying rational numbers', gen() {
+      const a = -ri(1, 7), b = ri(2, 9), c = ri(1, 9), d = ri(2, 9);
+      return { q: `Find: ${F(a, b)} × ${F(c, d)}`, a: (a * c) / (b * d), note: 'Give a fraction in lowest terms, like −2/3.',
+        hint: 'Multiply the numerators together and the denominators together. A negative times a positive is negative.',
+        steps: [`Numerators: ${sgn(a)} × ${c} = ${sgn(a * c)}`, `Denominators: ${b} × ${d} = ${b * d}`, `Simplify ${F_raw(a * c, b * d)} = <b>${F(a * c, b * d)}</b>`] }; } },
+    // Class 8
+    { id: 'c8-profit', c: 8, name: 'Profit and loss', gen() {
+      const cp = ri(4, 40) * 50, p = pick([5, 10, 15, 20, 25, 30, 40]), gain = Math.random() < .6, sp = cp * (1 + (gain ? p : -p) / 100), what = gain ? 'profit' : 'loss';
+      return { q: `A shopkeeper in ${pick(places)} buys a fan for Tk ${cp.toLocaleString()} and sells it for Tk ${sp.toLocaleString()}. Find the ${what} percentage.`, a: p, note: 'Answer as a number (the percentage).',
+        hint: `${what[0].toUpperCase() + what.slice(1)} % = (${what} ÷ cost price) × 100.`,
+        steps: [`${what[0].toUpperCase() + what.slice(1)} = ${gain ? `${sp} − ${cp}` : `${cp} − ${sp}`} = Tk ${Math.abs(sp - cp)}`, `${what[0].toUpperCase() + what.slice(1)} % = (${Math.abs(sp - cp)} ÷ ${cp}) × 100 = <b>${p}%</b>`] }; } },
+    { id: 'c8-ident', c: 8, name: 'Algebraic identities', gen() {
+      const s = ri(3, 12), p = ri(2, Math.floor(s * s / 4)), ans = s * s - 2 * p;
+      return { q: `If x + y = ${s} and xy = ${p}, find x² + y².`, a: ans,
+        hint: 'Use (x + y)² = x² + 2xy + y², so x² + y² = (x + y)² − 2xy.',
+        steps: [`x² + y² = (x + y)² − 2xy`, `= ${s}² − 2 × ${p}`, `= ${s * s} − ${2 * p} = <b>${ans}</b>`] }; } },
+    { id: 'c8-pyth', c: 8, name: 'Pythagoras theorem', gen() {
+      const [x, y, z] = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]]), k = ri(1, 3), A = x * k, B = y * k, C = z * k;
+      if (Math.random() < .5) return { q: `A ladder leans against a wall. Its foot is ${A} m from the wall and it reaches ${B} m up the wall. How long is the ladder?`, a: C, note: 'Answer in metres.',
+        hint: 'The ladder is the hypotenuse: c² = a² + b².', steps: [`c² = ${A}² + ${B}² = ${A * A} + ${B * B} = ${C * C}`, `c = √${C * C} = <b>${C} m</b>`] };
+      return { q: `In a right-angled triangle the hypotenuse is ${C} cm and one side is ${A} cm. Find the other side.`, a: B, note: 'Answer in cm.',
+        hint: 'Rearrange c² = a² + b² to b² = c² − a².', steps: [`b² = ${C}² − ${A}² = ${C * C} − ${A * A} = ${B * B}`, `b = √${B * B} = <b>${B} cm</b>`] }; } },
+    { id: 'c8-circle', c: 8, name: 'Area of a circle', gen() {
+      const r = ri(2, 20), ans = r2(3.14 * r * r);
+      return { q: `Find the area of a circular field with radius ${r} m.`, a: ans, tol: 0.011, note: 'Use π = 3.14. Answer in m², to 2 decimal places if needed.',
+        hint: 'Area of a circle = πr².', steps: [`Area = 3.14 × ${r}²`, `= 3.14 × ${r * r} = <b>${fmtNum(ans)} m²</b>`] }; } },
+    { id: 'c8-mean', c: 8, name: 'Mean (average)', gen() {
+      const m = ri(35, 80), d = [ri(-12, 12), ri(-12, 12), ri(-12, 12), ri(-12, 12)]; d.push(-d.reduce((s, v) => s + v, 0));
+      const marks = d.map(v => m + v); if (marks.some(v => v < 0 || v > 100)) return this.gen();
+      return { q: `${pick(names)}'s marks in five tests are ${marks.join(', ')}. Find the mean mark.`, a: m,
+        hint: 'Mean = sum of the values ÷ number of values.', steps: [`Sum = ${marks.join(' + ')} = ${m * 5}`, `Mean = ${m * 5} ÷ 5 = <b>${m}</b>`] }; } },
+    { id: 'c8-speed', c: 8, name: 'Speed, distance and time', gen() {
+      const s = pick([30, 40, 45, 50, 60]), t = pick([1.5, 2, 2.5, 3, 4]), dist = s * t, [p1, p2] = [pick(places), pick(places)];
+      if (p1 === p2) return this.gen();
+      if (Math.random() < .5) return { q: `A bus from ${p1} to ${p2} travels at ${s} km/h for ${t} hours. How far does it go?`, a: dist, note: 'Answer in km.',
+        hint: 'Distance = speed × time.', steps: [`Distance = ${s} × ${t} = <b>${fmtNum(dist)} km</b>`] };
+      return { q: `A train covers ${fmtNum(dist)} km at ${s} km/h. How many hours does the journey take?`, a: t, note: 'Answer in hours (decimals allowed).',
+        hint: 'Time = distance ÷ speed.', steps: [`Time = ${fmtNum(dist)} ÷ ${s} = <b>${t} hours</b>`] }; } },
+    // Class 9
+    { id: 'c9-quad', c: 9, name: 'Quadratic equations', gen() {
+      const r1 = ri(-9, 9); let r2_ = ri(-9, 9); if (r2_ === r1) r2_ = r1 + ri(1, 4);
+      const b = -(r1 + r2_), c = r1 * r2_;
+      const eq = 'x²' + term(b, 'x', false) + (c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : '') + ' = 0';
+      return { q: `Solve: ${eq}`, a: Math.max(r1, r2_), note: 'Enter the larger root.',
+        hint: `Find two numbers that multiply to ${sgn(c)} and add to ${sgn(b)}.`,
+        steps: [`Two numbers with product ${sgn(c)} and sum ${sgn(b)}: ${sgn(-r1)} and ${sgn(-r2_)}`, `(x ${-r1 < 0 ? '−' : '+'} ${Math.abs(r1)})(x ${-r2_ < 0 ? '−' : '+'} ${Math.abs(r2_)}) = 0`, `x = ${sgn(r1)} or x = ${sgn(r2_)}`, `Larger root: <b>${sgn(Math.max(r1, r2_))}</b>`] }; } },
+    { id: 'c9-simul', c: 9, name: 'Simultaneous equations', gen() {
+      const x = ri(-6, 8), y = ri(-6, 8); let a, b, d, e;
+      do { a = ri(1, 6); b = pick([-1, 1]) * ri(1, 6); d = pick([-1, 1]) * ri(1, 6); e = ri(1, 6); } while (a * e - b * d === 0);
+      const c = a * x + b * y, f = d * x + e * y, det = a * e - b * d;
+      const eq = (p, q, r) => term(p, 'x', true) + term(q, 'y', false) + ' = ' + sgn(r);
+      return { q: `Solve and find x:<br>${eq(a, b, c)}<br>${eq(d, e, f)}`, a: x,
+        hint: 'Multiply the equations so that the y terms have the same size, then add or subtract to eliminate y.',
+        steps: [`Eliminate y: multiply the first equation by ${e} and the second by ${sgn(b)}, then subtract.`, `(${a}×${e} − ${neg(b)}×${neg(d)})x = ${sgn(c)}×${e} − ${neg(b)}×${neg(f)}`, `${sgn(det)}x = ${sgn(c * e - b * f)}`, `x = <b>${sgn(x)}</b> (and y = ${sgn(y)})`] }; } },
+    { id: 'c9-log', c: 9, name: 'Logarithms', gen() {
+      const base = pick([2, 3, 5, 10]), max = { 2: 10, 3: 6, 5: 4, 10: 6 }[base], k = ri(1, max), v = base ** k;
+      return { q: `Find the value of log<sub>${base}</sub> ${v.toLocaleString()}`, a: k,
+        hint: `Ask: ${base} to the power of what gives ${v.toLocaleString()}?`,
+        steps: [`${v.toLocaleString()} = ${base}<sup>${k}</sup>`, `log<sub>${base}</sub> ${base}<sup>${k}</sup> = ${k} × log<sub>${base}</sub> ${base} = <b>${k}</b>`] }; } },
+    { id: 'c9-dist', c: 9, name: 'Distance between two points', gen() {
+      const [p, q, h] = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]]), x1 = ri(-6, 6), y1 = ri(-6, 6), sx = pick([-1, 1]), sy = pick([-1, 1]), x2 = x1 + sx * p, y2 = y1 + sy * q;
+      return { q: `Find the distance between A(${sgn(x1)}, ${sgn(y1)}) and B(${sgn(x2)}, ${sgn(y2)}).`, a: h, note: 'Answer in units.',
+        hint: 'Distance = √[(x₂ − x₁)² + (y₂ − y₁)²].',
+        steps: [`x₂ − x₁ = ${sgn(x2 - x1)}, y₂ − y₁ = ${sgn(y2 - y1)}`, `Distance = √(${p * p} + ${q * q}) = √${h * h}`, `= <b>${h}</b>`] }; } },
+    { id: 'c9-ap', c: 9, name: 'Arithmetic progression', gen() {
+      const a = ri(-5, 12), d = pick([-4, -3, -2, 2, 3, 4, 5, 6, 7]), n = ri(8, 25), t = a + (n - 1) * d;
+      const seq = [0, 1, 2, 3].map(i => sgn(a + i * d)).join(', ');
+      return { q: `Find the ${n}th term of the series ${seq}, …`, a: t,
+        hint: 'nth term = a + (n − 1)d, where a is the first term and d is the common difference.',
+        steps: [`a = ${sgn(a)}, d = ${sgn(d)}, n = ${n}`, `Term = ${sgn(a)} + (${n} − 1) × ${neg(d)}`, `= ${sgn(a)} + ${sgn((n - 1) * d)} = <b>${sgn(t)}</b>`] }; } },
+    { id: 'c9-sets', c: 9, name: 'Sets (counting)', gen() {
+      const both = ri(3, 15), onlyA = ri(5, 25), onlyB = ri(5, 25), A = onlyA + both, B = onlyB + both, total = onlyA + onlyB + both;
+      return { q: `In a class, ${A} students like cricket, ${B} like football, and ${both} like both. Every student likes at least one. How many students are in the class?`, a: total,
+        hint: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B).',
+        steps: [`n(A ∪ B) = ${A} + ${B} − ${both}`, `= <b>${total}</b>`] }; } },
+    // Class 10
+    { id: 'c10-ci', c: 10, name: 'Compound interest', gen() {
+      const P = ri(1, 20) * 1000, r = pick([5, 10]), n = 2, A = P * (1 + r / 100) ** n, CI = r2(A - P);
+      return { q: `${pick(names)} deposits Tk ${P.toLocaleString()} in a bank at ${r}% compound interest per year. Find the compound interest after ${n} years.`, a: CI, tol: 0.011, note: 'Answer in taka.',
+        hint: 'Amount = P(1 + r/100)ⁿ. Compound interest = Amount − Principal.',
+        steps: [`Amount = ${P.toLocaleString()} × (1 + ${r}/100)²`, `= ${P.toLocaleString()} × ${(1 + r / 100) ** 2}`, `= Tk ${fmtNum(A)}`, `Interest = ${fmtNum(A)} − ${P.toLocaleString()} = <b>Tk ${fmtNum(CI)}</b>`] }; } },
+    { id: 'c10-trig', c: 10, name: 'Trigonometric ratios', gen() {
+      const parts = [['sin 30°', 1, 2], ['cos 60°', 1, 2], ['tan 45°', 1, 1], ['sin 90°', 1, 1], ['cos 0°', 1, 1], ['sin² 60°', 3, 4], ['cos² 30°', 3, 4], ['tan² 60°', 3, 1], ['sin² 45°', 1, 2]];
+      const p1 = pick(parts); let p2 = pick(parts); while (p2 === p1) p2 = pick(parts);
+      const k = ri(2, 4); const n = k * p1[1] * p2[2] + p2[1] * p1[2], d = p1[2] * p2[2];
+      return { q: `Find the value of ${k} ${p1[0]} + ${p2[0]}`, a: n / d, note: 'Give an exact value, like 5/2 or 2.5.',
+        hint: 'Use the table of standard values: sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2, tan 45° = 1, tan 60° = √3.',
+        steps: [`${p1[0]} = ${F(p1[1], p1[2])}, ${p2[0]} = ${F(p2[1], p2[2])}`, `${k} × ${F(p1[1], p1[2])} + ${F(p2[1], p2[2])}`, `= <b>${F(n, d)}</b>`] }; } },
+    { id: 'c10-cyl', c: 10, name: 'Volume of a cylinder', gen() {
+      const r = 7 * ri(1, 3), h = ri(2, 20), V = 22 / 7 * r * r * h;
+      return { q: `A cylindrical water tank has radius ${r} m and height ${h} m. Find its volume.`, a: V, note: 'Use π = 22/7. Answer in m³.',
+        hint: 'Volume of a cylinder = πr²h.', steps: [`V = 22/7 × ${r}² × ${h}`, `= 22/7 × ${r * r} × ${h}`, `= <b>${V.toLocaleString()} m³</b>`] }; } },
+    { id: 'c10-median', c: 10, name: 'Median', gen() {
+      const n = pick([7, 8]), vals = Array.from({ length: n }, () => ri(20, 95)), s = [...vals].sort((x, y) => x - y);
+      const med = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+      return { q: `Find the median of: ${vals.join(', ')}`, a: med,
+        hint: n % 2 ? 'Sort the numbers. With an odd count, the median is the middle one.' : 'Sort the numbers. With an even count, the median is the mean of the two middle numbers.',
+        steps: [`Sorted: ${s.join(', ')}`, n % 2 ? `Middle (4th) value = <b>${med}</b>` : `Middle values: ${s[n / 2 - 1]} and ${s[n / 2]}`, ...(n % 2 ? [] : [`Median = (${s[n / 2 - 1]} + ${s[n / 2]}) ÷ 2 = <b>${fmtNum(med)}</b>`])] }; } },
+    { id: 'c10-apsum', c: 10, name: 'Sum of an arithmetic series', gen() {
+      const a = ri(1, 15), d = ri(1, 6), n = ri(10, 30), S = n * (2 * a + (n - 1) * d) / 2;
+      return { q: `Find the sum of the first ${n} terms of ${a}, ${a + d}, ${a + 2 * d}, …`, a: S,
+        hint: 'Sum of n terms = n/2 × [2a + (n − 1)d].',
+        steps: [`a = ${a}, d = ${d}, n = ${n}`, `S = ${n}/2 × [2×${a} + ${n - 1}×${d}]`, `= ${n}/2 × ${2 * a + (n - 1) * d} = <b>${S.toLocaleString()}</b>`] }; } },
+    { id: 'c10-prob', c: 10, name: 'Probability', gen() {
+      const r = ri(2, 9), b = ri(2, 9), g = ri(1, 8), t = r + b + g, col = pick([['red', r], ['blue', b], ['green', g]]);
+      return { q: `A bag has ${r} red, ${b} blue and ${g} green marbles. One is picked at random. What is the probability it is ${col[0]}?`, a: col[1] / t, note: 'Give a fraction in lowest terms, like 3/10.',
+        hint: 'Probability = favourable outcomes ÷ total outcomes.',
+        steps: [`Total marbles = ${r} + ${b} + ${g} = ${t}`, `${col[0][0].toUpperCase() + col[0].slice(1)} marbles = ${col[1]}`, `P = ${F_raw(col[1], t)} = <b>${F(col[1], t)}</b>`] }; } },
+  ];
+  function F_raw(n, d) { return `<span class="fr"><span>${sgn(n)}</span><span>${d}</span></span>`; }
+  const byId = Object.fromEntries(T.map(t => [t.id, t]));
+  const topicsFor = c => T.filter(t => t.c === c);
+
+  // ---------- storage (per viewer, best effort) ----------
+  const KEY = 'shekha-math-v1';
+  let mem = { cls: 6, topics: {}, total: 0, correct: 0, best: 0, streak: 0, conf: { guess: [0, 0], fair: [0, 0], sure: [0, 0] } };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) mem = Object.assign(mem, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+
+  // ---------- class selection ----------
+  const $ = id => document.getElementById(id);
+  const classBtns = document.querySelectorAll('.class-btn');
+  let current = null, topicId = null, mixed = false, conf = null, attempted = false;
+
+  function setClass(c, scroll) {
+    mem.cls = c; save();
+    classBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.class === c)));
+    $('class-pill').textContent = 'Class ' + c;
+    $('topics-title').textContent = `Class ${c} topics`;
+    $('pb-class').value = String(c);
+    renderTopics(); renderFormulas(); renderWsTopics(); buildPrompt();
+    topicId = topicsFor(c)[0].id; mixed = false; markTopic(); newProblem();
+    if (scroll) $('practice').scrollIntoView();
+  }
+  classBtns.forEach(b => b.addEventListener('click', () => setClass(+b.dataset.class, true)));
+
+  // ---------- practice ----------
+  function topicScore(id) { const s = mem.topics[id]; return s && s.n ? `${s.k}/${s.n}` : ''; }
+  function renderTopics() {
+    const ul = $('topic-list'); ul.innerHTML = '';
+    topicsFor(mem.cls).forEach(t => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button class="topic-btn" type="button" data-id="${t.id}" aria-pressed="false"><span>${t.name}</span><span class="score">${topicScore(t.id)}</span></button>`;
+      ul.appendChild(li);
     });
+    ul.querySelectorAll('.topic-btn').forEach(b => b.addEventListener('click', () => { topicId = b.dataset.id; mixed = false; markTopic(); newProblem(); }));
+  }
+  function markTopic() {
+    document.querySelectorAll('.topic-btn').forEach(b => b.setAttribute('aria-pressed', String(!mixed && b.dataset.id === topicId)));
+    $('mix-btn').setAttribute('aria-pressed', String(mixed));
+    $('mix-btn').classList.toggle('btn-solid', mixed);
+  }
+  $('mix-btn').addEventListener('click', () => { mixed = true; markTopic(); newProblem(); });
+
+  function newProblem() {
+    const t = mixed ? pick(topicsFor(mem.cls)) : byId[topicId];
+    current = Object.assign({ topic: t }, t.gen.call(t));
+    attempted = false; conf = null;
+    document.querySelectorAll('#conf button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('crumb').innerHTML = `Class ${mem.cls} · <strong>${t.name}</strong>${mixed ? ' (mixed)' : ''}`;
+    $('question').innerHTML = current.q;
+    $('q-note').textContent = current.note || '';
+    $('answer').value = '';
+    $('feedback').className = 'feedback'; $('feedback').textContent = '';
+    $('hint-box').classList.remove('show'); $('sol-box').classList.remove('show');
+    $('hint-text').textContent = current.hint;
+    $('sol-steps').innerHTML = current.steps.map(s => `<li>${s}</li>`).join('');
+    $('ask-status').textContent = '';
+    $('streak').textContent = 'Streak: ' + mem.streak;
+  }
+
+  function parseAnswer(raw) {
+    let s = raw.trim().replace(/[−–]/g, '-').replace(/,/g, '').replace(/\s+/g, ' ');
+    s = s.replace(/^tk\.?\s*/i, '').replace(/\s*(m²|m2|m³|m3|cm|m|km|°|%|units?|hours?|taka)$/i, '');
+    let m;
+    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const v = +m[2] + (+m[3]) / (+m[4]); return m[1] ? -v : v; }
+    if ((m = s.match(/^(-?\d*\.?\d+)\s*\/\s*(-?\d*\.?\d+)$/))) { return +m[2] === 0 ? NaN : +m[1] / +m[2]; }
+    if (s === '' || isNaN(+s)) return NaN;
+    return +s;
+  }
+
+  document.querySelectorAll('#conf button').forEach(b => b.addEventListener('click', () => {
+    conf = b.dataset.c;
+    document.querySelectorAll('#conf button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+
+  function check() {
+    const v = parseAnswer($('answer').value);
+    const fb = $('feedback');
+    if (isNaN(v)) { fb.className = 'feedback show info'; fb.textContent = 'Type a number to check, for example 12, −3, 2.5 or 3/4.'; $('answer').focus(); return; }
+    const ok = Math.abs(v - current.a) <= (current.tol || 1e-6);
+    if (!attempted) {
+      attempted = true;
+      const id = current.topic.id; const s = mem.topics[id] || { n: 0, k: 0 }; s.n++; if (ok) s.k++; mem.topics[id] = s;
+      mem.total++; if (ok) mem.correct++;
+      mem.streak = ok ? mem.streak + 1 : 0; mem.best = Math.max(mem.best, mem.streak);
+      if (conf) { mem.conf[conf][0]++; if (ok) mem.conf[conf][1]++; }
+      save(); renderTopics(); markTopic(); renderProgress();
+      $('streak').textContent = 'Streak: ' + mem.streak;
+    }
+    if (ok) {
+      fb.className = 'feedback show good';
+      fb.textContent = conf === 'guess' ? 'Correct! You said you were guessing; read the solution to make sure you know why.' : 'Correct! Well done.';
+    } else {
+      fb.className = 'feedback show bad';
+      fb.textContent = conf === 'sure' ? 'Not quite, even though you felt certain. Those are the most useful mistakes to learn from. Try the hint or read the solution.' : 'Not quite. Try again, or open the hint.';
+    }
+  }
+  $('answer-form').addEventListener('submit', e => { e.preventDefault(); check(); });
+  $('check-btn').addEventListener('click', check);
+  $('hint-btn').addEventListener('click', () => $('hint-box').classList.add('show'));
+  $('sol-btn').addEventListener('click', () => {
+    $('sol-box').classList.add('show');
+    if (!attempted) { attempted = true; mem.streak = 0; save(); $('streak').textContent = 'Streak: 0'; }
+  });
+  $('next-btn').addEventListener('click', () => { newProblem(); $('answer').focus(); });
+
+  // copy helper
+  async function copyText(text, statusEl, msg) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } document.body.removeChild(ta);
+    }
+    statusEl.textContent = ok ? msg : 'Copying is blocked here. Select the text and copy it manually.';
+  }
+  const plain = html => { const d = document.createElement('div'); d.innerHTML = html.replace(/<br>/g, '\n').replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, '$1/$2').replace(/<sup>([^<]*)<\/sup>/g, '^$1').replace(/<sub>([^<]*)<\/sub>/g, '_$1'); return d.textContent; };
+  $('ask-claude-btn').addEventListener('click', () => {
+    const p = `I'm a Class ${mem.cls} student in Bangladesh learning ${current.topic.name.toLowerCase()}. I'm stuck on this problem:\n\n${plain(current.q)}\n\nPlease don't just give me the answer. Explain the method step by step in simple Bangla, ask me to try each step myself, and check my working as we go.`;
+    copyText(p, $('ask-status'), 'Copied. Paste it into Claude.');
   });
 
-  // Copy buttons
-  const status = document.getElementById('copy-status');
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', '');
-    ta.style.position = 'absolute'; ta.style.left = '-9999px';
-    document.body.appendChild(ta); ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+  // ---------- graph plotter ----------
+  const cv = $('graph'), ctx = cv.getContext('2d');
+  function drawGraph() {
+    const a = +$('ga').value, b = +$('gb').value, c = +$('gc').value;
+    $('ga-v').textContent = a; $('gb-v').textContent = b; $('gc-v').textContent = c;
+    const W = cv.width, H = cv.height, xmin = -10, xmax = 10, ymin = -10, ymax = 10;
+    const X = x => (x - xmin) / (xmax - xmin) * W, Y = y => H - (y - ymin) / (ymax - ymin) * H;
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1; ctx.strokeStyle = '#E3EBE4';
+    for (let i = xmin; i <= xmax; i++) { ctx.beginPath(); ctx.moveTo(X(i), 0); ctx.lineTo(X(i), H); ctx.stroke(); }
+    for (let j = ymin; j <= ymax; j++) { ctx.beginPath(); ctx.moveTo(0, Y(j)); ctx.lineTo(W, Y(j)); ctx.stroke(); }
+    ctx.strokeStyle = '#10251D'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
+    ctx.fillStyle = '#56695F'; ctx.font = '12px Hind Siliguri, sans-serif';
+    for (let i = -8; i <= 8; i += 2) if (i) { ctx.fillText(i, X(i) - 4, Y(0) + 14); ctx.fillText(i, X(0) + 5, Y(i) + 4); }
+    ctx.strokeStyle = '#006A4E'; ctx.lineWidth = 3; ctx.beginPath();
+    let started = false;
+    for (let px = 0; px <= W; px++) {
+      const x = xmin + px / W * (xmax - xmin), y = a * x * x + b * x + c;
+      if (y < ymin - 5 || y > ymax + 5) { started = false; continue; }
+      if (!started) { ctx.moveTo(px, Y(y)); started = true; } else ctx.lineTo(px, Y(y));
+    }
+    ctx.stroke();
+    const facts = [];
+    const roots = [];
+    if (a === 0) {
+      $('g-eq').innerHTML = `y = ${b === 0 ? sgn(c) : term(b, 'x', true) + (c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : '')}`;
+      facts.push(`<b>Straight line.</b> Slope (gradient) = ${sgn(b)}`);
+      if (b !== 0) roots.push(-c / b);
+      facts.push(b === 0 ? (c === 0 ? 'It lies on the x-axis.' : 'It never crosses the x-axis.') : `Crosses the x-axis at x = ${sgn(fmtNum(-c / b))}`);
+    } else {
+      $('g-eq').innerHTML = `y = ${a === 1 ? '' : a === -1 ? '−' : sgn(a)}x²${term(b, 'x', false)}${c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : ''}`;
+      const D = b * b - 4 * a * c, vx = -b / (2 * a), vy = a * vx * vx + b * vx + c;
+      facts.push(`<b>Parabola</b> opening ${a > 0 ? 'upward' : 'downward'}. Vertex at (${sgn(fmtNum(vx))}, ${sgn(fmtNum(vy))})`);
+      facts.push(`Discriminant b² − 4ac = ${sgn(fmtNum(D))}: ${D > 0 ? 'two real roots' : D === 0 ? 'one repeated root' : 'no real roots'}`);
+      if (D >= 0) { const s = Math.sqrt(D); roots.push((-b - s) / (2 * a)); if (D > 0) roots.push((-b + s) / (2 * a)); facts.push(`Roots: x = ${roots.map(r => sgn(fmtNum(r))).join(' and x = ')}`); }
+      ctx.fillStyle = '#E3A82B'; ctx.beginPath(); ctx.arc(X(vx), Y(vy), 6, 0, 7); ctx.fill();
+    }
+    facts.push(`Crosses the y-axis at y = ${sgn(c)}`);
+    ctx.fillStyle = '#F42A41';
+    roots.forEach(r => { if (r >= xmin && r <= xmax) { ctx.beginPath(); ctx.arc(X(r), Y(0), 6, 0, 7); ctx.fill(); } });
+    $('g-facts').innerHTML = facts.map(f => `<li>${f}</li>`).join('');
+    cv.setAttribute('aria-label', 'Graph of ' + $('g-eq').textContent);
   }
-  document.querySelectorAll('.copy').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const text = btn.parentElement.querySelector('.text').textContent.trim();
-      let ok = false;
-      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = fallbackCopy(text); }
-      if (ok) {
-        btn.textContent = 'Copied'; btn.classList.add('done');
-        status.textContent = 'Prompt copied. Paste it into Claude and fill in the brackets.';
-        setTimeout(() => { btn.textContent = 'Copy prompt'; btn.classList.remove('done'); }, 2000);
-      } else {
-        status.textContent = 'Copying is blocked in this browser. Select the prompt text and copy it manually.';
-      }
-    });
+  ['ga', 'gb', 'gc'].forEach(id => $(id).addEventListener('input', drawGraph));
+
+  // ---------- fraction visualizer ----------
+  function bar(el, n, d, cls) { el.innerHTML = ''; for (let i = 0; i < d; i++) { const s = document.createElement('span'); if (i < n) s.className = cls; el.appendChild(s); } }
+  function drawFrac() {
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(+v || 0)));
+    const an = clamp($('fa-n').value, 0, 12), ad = clamp($('fa-d').value, 1, 12), bn = clamp($('fb-n').value, 0, 12), bd = clamp($('fb-d').value, 1, 12);
+    const a1 = Math.min(an, ad), b1 = Math.min(bn, bd);
+    bar($('bar-a'), a1, ad, 'on-a'); bar($('bar-b'), b1, bd, 'on-b');
+    $('bar-a-label').innerHTML = `${an}/${ad} = ${fmtNum(an / ad)}${an > ad ? ' (more than one whole; bar shows the first whole)' : ''}`;
+    $('bar-b-label').innerHTML = `${bn}/${bd} = ${fmtNum(bn / bd)}${bn > bd ? ' (more than one whole; bar shows the first whole)' : ''}`;
+    const cmp = an * bd === bn * ad ? 'are equal' : an * bd > bn * ad ? `: ${an}/${ad} is bigger` : `: ${bn}/${bd} is bigger`;
+    const L = lcm(ad, bd), sumN = an * L / ad + bn * L / bd;
+    $('frac-result').innerHTML = `The fractions ${cmp}.<br>Sum: ${an}/${ad} + ${bn}/${bd} = ${an * L / ad}/${L} + ${bn * L / bd}/${L} = ${F(sumN, L)}`;
+  }
+  ['fa-n', 'fa-d', 'fb-n', 'fb-d'].forEach(id => $(id).addEventListener('input', drawFrac));
+
+  // ---------- formulas ----------
+  const FORM = {
+    6: [['Area of a rectangle', 'A = length × width'], ['Perimeter of a rectangle', 'P = 2(l + w)'], ['Area of a square', 'A = a²'], ['Percentage', 'x% of y = y × x ÷ 100'], ['LCM and HCF', 'LCM × HCF = product of the two numbers'], ['Adding fractions', 'a/b + c/d = (ad + bc) / bd'], ['Average', 'Average = sum ÷ number of items']],
+    7: [['Linear equation', 'ax + b = c  →  x = (c − b) / a'], ['Ratio sharing', 'Share = (part ÷ total parts) × amount'], ['Index laws', 'aᵐ × aⁿ = aᵐ⁺ⁿ,  aᵐ ÷ aⁿ = aᵐ⁻ⁿ,  (aᵐ)ⁿ = aᵐⁿ'], ['Zero index', 'a⁰ = 1  (a ≠ 0)'], ['Angles of a triangle', '∠A + ∠B + ∠C = 180°'], ['Area of a triangle', 'A = ½ × base × height'], ['Simple interest', 'I = Pnr / 100']],
+    8: [['Profit and loss', 'Profit % = (profit ÷ cost price) × 100'], ['Square of a sum', '(a + b)² = a² + 2ab + b²'], ['Square of a difference', '(a − b)² = a² − 2ab + b²'], ['Difference of squares', 'a² − b² = (a + b)(a − b)'], ['Pythagoras theorem', 'c² = a² + b²', 'c is the hypotenuse'], ['Circle', 'Area = πr²,  circumference = 2πr'], ['Speed', 'speed = distance ÷ time'], ['Mean', 'x̄ = Σx ÷ n']],
+    9: [['Quadratic formula', 'x = [−b ± √(b² − 4ac)] / 2a'], ['Discriminant', 'D = b² − 4ac'], ['Cube of a sum', '(a + b)³ = a³ + 3a²b + 3ab² + b³'], ['Log laws', 'logₐ(MN) = logₐM + logₐN,  logₐ(Mⁿ) = n logₐM'], ['Distance formula', 'd = √[(x₂ − x₁)² + (y₂ − y₁)²]'], ['nth term of an AP', 'tₙ = a + (n − 1)d'], ['Sets', 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'], ['Slope of a line', 'm = (y₂ − y₁) / (x₂ − x₁)']],
+    10: [['Compound interest', 'A = P(1 + r/100)ⁿ'], ['Trigonometric ratios', 'sin θ = opposite/hypotenuse,  cos θ = adjacent/hypotenuse,  tan θ = opposite/adjacent'], ['Trig identity', 'sin²θ + cos²θ = 1'], ['Standard values', 'sin 30° = ½,  sin 45° = 1/√2,  sin 60° = √3/2,  tan 45° = 1'], ['Cylinder', 'V = πr²h,  curved surface = 2πrh'], ['Cone', 'V = ⅓πr²h'], ['Sphere', 'V = ⁴⁄₃πr³,  surface = 4πr²'], ['Sum of an AP', 'Sₙ = n/2 [2a + (n − 1)d]'], ['Sum of a GP', 'Sₙ = a(rⁿ − 1)/(r − 1),  r ≠ 1'], ['Probability', 'P(E) = favourable outcomes ÷ total outcomes']]
+  };
+  function renderFormulas() {
+    const q = $('f-search').value.trim().toLowerCase();
+    const list = q ? Object.entries(FORM).flatMap(([c, fs]) => fs.map(f => [c, ...f])) : FORM[mem.cls].map(f => [mem.cls, ...f]);
+    const shown = list.filter(([c, t, f, n]) => !q || (t + ' ' + f + ' ' + (n || '')).toLowerCase().includes(q));
+    $('formula-list').innerHTML = shown.length ? shown.map(([c, t, f, n]) => `<div class="formula"><h4>${t}${q ? ` · Class ${c}` : ''}</h4><p>${f}</p>${n ? `<small>${n}</small>` : ''}</div>`).join('') : '<p class="empty">No formula matches that search. Try a shorter word, like “area”.</p>';
+    $('f-count').textContent = q ? `${shown.length} found across all classes` : `Showing Class ${mem.cls}`;
+  }
+  $('f-search').addEventListener('input', renderFormulas);
+
+  // ---------- worksheets ----------
+  function renderWsTopics() {
+    $('ws-legend').textContent = `Class ${mem.cls} topics`;
+    $('ws-topics').innerHTML = topicsFor(mem.cls).map(t => `<label><input type="checkbox" value="${t.id}" checked> ${t.name}</label>`).join('');
+    $('worksheet-out').classList.remove('show');
+  }
+  function makeWorksheet() {
+    const ids = [...document.querySelectorAll('#ws-topics input:checked')].map(i => i.value);
+    if (!ids.length) { $('ws-status').textContent = 'Choose at least one topic.'; return; }
+    $('ws-status').textContent = '';
+    const n = +$('ws-count').value, items = [];
+    for (let i = 0; i < n; i++) { const t = byId[ids[i % ids.length]]; items.push(Object.assign({ t }, t.gen.call(t))); }
+    items.sort(() => Math.random() - .5);
+    const title = $('ws-title').value.trim() || 'Maths practice';
+    const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const ans = it => { const last = it.steps[it.steps.length - 1].match(/<b>(.*?)<\/b>/); return last ? last[1] : fmtNum(it.a); };
+    $('ws-paper').innerHTML = `<h3>${esc(title)}</h3><div class="ws-meta"><span>Class ${mem.cls}</span><span>Name: ____________________</span><span>Roll: ______</span><span>Date: __________</span></div>
+      <ol>${items.map(it => `<li>${it.q}${it.note ? `<br><small>${it.note}</small>` : ''}</li>`).join('')}</ol>
+      <div class="ws-key"><h4>Answer key</h4><ol>${items.map(it => `<li>${ans(it)}</li>`).join('')}</ol></div>`;
+    $('worksheet-out').classList.add('show');
+    $('worksheet-out').scrollIntoView({ block: 'start' });
+  }
+  $('ws-form').addEventListener('submit', e => { e.preventDefault(); makeWorksheet(); });
+  $('ws-again').addEventListener('click', makeWorksheet);
+  $('ws-print').addEventListener('click', () => { document.body.classList.add('print-ws'); window.print(); });
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-ws'));
+
+  // ---------- Claude prompt builder ----------
+  function buildPrompt() {
+    const c = $('pb-class').value, topic = $('pb-topic').value.trim() || 'this topic', lang = $('pb-lang').value, mode = $('pb-mode').value;
+    const exam = +c >= 9 ? 'SSC' : 'school exam';
+    const P = {
+      explain: `I'm a Class ${c} student in Bangladesh. Teach me ${topic} from the beginning in ${lang}.\n\n1. Explain the main idea in simple words with one example from everyday life in Bangladesh.\n2. Show one fully worked example, step by step.\n3. Give me 3 practice problems, from easy to harder.\n\nWait for my answer to each problem before you show the solution, and tell me exactly where I went wrong if I make a mistake.`,
+      hints: `I'm a Class ${c} student in Bangladesh working on ${topic}. Here is a problem I'm stuck on:\n\n[paste your problem here]\n\nPlease don't solve it for me. Give me one hint at a time in ${lang}, and wait for me to try after each hint. Only show the full solution if I ask for it.`,
+      check: `I'm a Class ${c} student in Bangladesh. Here is a ${topic} problem and my working:\n\nProblem: [paste the problem]\nMy working: [paste every step you wrote]\n\nIn ${lang}, check each step. Tell me the first step where I made a mistake, explain why it is wrong, and let me fix it myself. Don't redo the whole problem for me.`,
+      test: `Make me a 10-question practice test on ${topic} for Class ${c} in Bangladesh, similar in style to ${exam} questions. Mix easy, medium and hard questions. Write in ${lang}.\n\nGive me the questions first, without answers. After I send my answers, mark them, explain any mistakes, and tell me which skills to practise next.`,
+      life: `I'm a Class ${c} student in Bangladesh. Show me, in ${lang}, how ${topic} is used in real life here: for example in shops, farming, buildings, transport, cricket or mobile banking.\n\nGive 3 short real-life word problems, ask me to solve them, and then check my answers.`
+    };
+    $('pb-out').textContent = P[mode];
+  }
+  ['pb-class', 'pb-mode', 'pb-lang'].forEach(id => $(id).addEventListener('change', buildPrompt));
+  $('pb-topic').addEventListener('input', buildPrompt);
+  $('pb-class').addEventListener('change', () => { const t = topicsFor(+$('pb-class').value)[0]; $('pb-topic').value = t.name; buildPrompt(); });
+  $('pb-copy').addEventListener('click', () => copyText($('pb-out').textContent, $('pb-status'), 'Copied. Paste it into Claude.'));
+
+  // ---------- progress ----------
+  function renderProgress() {
+    $('st-total').textContent = mem.total;
+    $('st-acc').textContent = mem.total ? Math.round(mem.correct / mem.total * 100) + '%' : '0%';
+    $('st-best').textContent = mem.best;
+    const rows = T.filter(t => mem.topics[t.id]).map(t => { const s = mem.topics[t.id], p = Math.round(s.k / s.n * 100); return `<tr><td>${t.name}</td><td>${t.c}</td><td>${s.n}</td><td>${s.k}</td><td><div class="meter" role="img" aria-label="${p}% correct"><i style="width:${p}%"></i></div></td></tr>`; });
+    $('progress-body').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="5" class="empty">No problems answered yet. Pick your class above and start practising.</td></tr>';
+    const c = mem.conf, line = (k, label) => c[k][0] ? `${label}: right ${Math.round(c[k][1] / c[k][0] * 100)}% of the time (${c[k][0]} answers)` : null;
+    const parts = [line('sure', 'When certain'), line('fair', 'When fairly sure'), line('guess', 'When guessing')].filter(Boolean);
+    let msg = 'Rate how sure you are before checking, and this box will show how well your confidence matches your results.';
+    if (parts.length) {
+      msg = parts.join('. ') + '.';
+      if (c.sure[0] >= 5 && c.sure[1] / c.sure[0] < 0.7) msg += ' You are often wrong when you feel certain: slow down and check your working before you submit.';
+      else if (c.guess[0] >= 5 && c.guess[1] / c.guess[0] > 0.7) msg += ' You are usually right even when you think you are guessing: trust yourself a little more.';
+    }
+    $('calib').textContent = msg;
+  }
+  $('reset-btn').addEventListener('click', () => {
+    const cls = mem.cls;
+    mem = { cls, topics: {}, total: 0, correct: 0, best: 0, streak: 0, conf: { guess: [0, 0], fair: [0, 0], sure: [0, 0] } };
+    save(); renderProgress(); renderTopics(); markTopic(); $('streak').textContent = 'Streak: 0';
+    $('reset-status').textContent = 'Progress reset.';
   });
+
+  // ---------- start ----------
+  window.__shekha = { T, parseAnswer };
+  drawGraph(); drawFrac(); renderProgress();
+  setClass([6, 7, 8, 9, 10].includes(mem.cls) ? mem.cls : 6, false);
+})();
 </script>
 </body>
 </html>
